@@ -86,7 +86,6 @@ export default function Home() {
               <div className={styles.actions}><Link href="/book" className={styles.pill}>Book a free audit</Link><AskBellaButton className={styles.textButton}>Ask Bella</AskBellaButton></div>
               <a href={`mailto:${contact.email}`}>{contact.email}</a>
               <a href={contact.phone.href}>Call us: {contact.phone.display}</a>
-              <a href={contact.demoPhone.href} className={styles.pill}>Hear our AI front desk demo: {contact.demoPhone.display}</a>
               <SocialLinks />
             </div>
           </div>

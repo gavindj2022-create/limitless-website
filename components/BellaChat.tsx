@@ -5,12 +5,13 @@ import { usePathname } from "next/navigation";
 import type { AuditAnswers, AuditField } from "@/lib/bella-audit";
 import type { BellaChip } from "@/lib/bella-faq-match";
 import s from "./BellaChat.module.css";
+import { contact } from "@/content/contact";
 
 type ChatMessage = { role: "user" | "assistant"; text: string };
 type ChatReply = { reply?: string; chips?: BellaChip[]; field?: AuditField; complete?: boolean };
 const storageKey = "limitless-bella-chat-v1";
 const calendarUrl = "https://calendar.app.google/CaCfThGeGv6bMpXX9";
-const phoneHref = "tel:+13123131478";
+const phoneHref = contact.phone.href;
 
 const greeting: Record<string, string> = {
   "/": "Hi, I'm Bella. Want to find where AI fits your business? Ask me anything.",

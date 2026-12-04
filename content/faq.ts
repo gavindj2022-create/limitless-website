@@ -46,7 +46,7 @@ export const faqItems: FaqItem[] = [
   {
     id: "bella",
     question: "What can a front desk agent like Bella do?",
-    answer: "On the phone, a front desk agent answers calls, handles common questions, and hands off to a person when one should take over. Call our demo line, (312) 313-1478, to hear ours. Here in chat I can answer questions and run a free mini audit, but I can't book appointments or see a calendar.",
+    answer: "On the phone, a front desk agent answers calls, handles common questions, and hands off to a person when one should take over. Here in chat I can answer questions and run a free mini audit, but I can't book appointments or see a calendar.",
     keywords: ["bella", "front desk", "receptionist", "answer my calls", "answer calls", "missed calls", "phone agent", "phone", "voice agent", "who are you"],
   },
   {
@@ -116,5 +116,4 @@ export const limitlessFacts = [
   "Work is quoted after the audit. Bella cannot book appointments or see a calendar.",
   "Visitors can book a free audit at /book, email limitlessgav@gmail.com, or call (309) 340-2657.",
   "Our mailing address is 271 E Old Hickory St, Metamora, IL 61548.",
-  "(312) 313-1478 is a demo line for our AI front desk agent, not the main business phone.",
 ] as const;

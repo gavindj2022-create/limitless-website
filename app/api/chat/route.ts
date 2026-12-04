@@ -13,7 +13,6 @@ const json = (body: Record<string, unknown>, status = 200) =>
 
 const auditChips = [
   { label: "Book a free audit", action: "book" },
-  { label: "Call our Front Desk Agent", action: "call" },
 ];
 
 async function suggestWithAnthropic(answers: AuditAnswers, page: string): Promise<string | null> {

@@ -28,7 +28,7 @@ test("schema, footer, home, privacy and terms all use the shared contact details
   const layout = read("app/layout.tsx");
   assert.match(layout, /telephone: contact\.phone\.schema/);
   assert.match(layout, /"@type": "PostalAddress"/);
-  assert.doesNotMatch(layout, /312-313-1478/);
+  assert.doesNotMatch(layout, /312-313-1478|313-1478/);
   for (const file of ["components/Footer.tsx", "app/privacy/page.tsx", "app/terms/page.tsx"]) {
     const src = read(file);
     assert.match(src, /contact\.address\.oneLine/, `${file} shows the address`);
@@ -37,19 +37,17 @@ test("schema, footer, home, privacy and terms all use the shared contact details
   }
   const home = read("app/page.tsx");
   assert.match(home, /contact\.phone\.href/);
-  assert.match(home, /AI front desk demo/);
+  assert.doesNotMatch(home, /front desk demo/i);
   assert.match(read("next.config.ts"), /source: "\/contact"/);
 });
 
-test("no private address, no LLC, and the demo line is never the main phone", () => {
+test("no private address, no LLC, and no Bella demo line anywhere", () => {
+  assert.equal("demoPhone" in contact, false);
   for (const file of publicSource) {
     const src = read(file);
     assert.doesNotMatch(src, /Dove\s+L(n|ane)/i, `${file} must not publish the home address`);
     assert.doesNotMatch(src, /Limitless,?\s+LLC/i, `${file} must not call Limitless an LLC`);
-    for (const line of src.split("\n")) {
-      if (file !== "content/contact.ts" && /313-1478|3123131478/.test(line) && !/demoPhone|phoneHref|demo|front desk|Front Desk/i.test(line)) {
-        assert.fail(`${file} uses the Bella demo line without labelling it: ${line.trim()}`);
-      }
-    }
+    assert.doesNotMatch(src, /313-1478|3123131478|\(312\)\s*313/, `${file} must not publish the Bella demo line (312) 313-1478`);
+    assert.doesNotMatch(src, /Call our Front Desk Agent|front desk demo|Call our demo line/i, `${file} must not advertise the demo line`);
   }
 });

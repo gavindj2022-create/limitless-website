@@ -49,7 +49,6 @@ export default function WorkTiles() {
         <a className={styles.workTile} href="https://limitless-demo-websites.pages.dev" target="_blank" rel="noopener noreferrer"><Loop kind="gallery" /><span className={styles.tileLabel}>Gallery</span><strong>Demo sites</strong><span>See different ways a site can work.</span><span className={styles.tileGlyph} aria-hidden="true">↗</span></a>
         <AskBellaButton className={styles.workTile} prompt="Tell me what you need built."><Loop kind="build" /><span className={styles.tileLabel}>Made for you</span><strong>Custom builds</strong><span>Got something unique? We build agents around how you work.</span><span className={styles.tileGlyph} aria-hidden="true">+</span></AskBellaButton>
       </div>
-      <p className={styles.workPhone}>Want to hear the front desk agent? <a href="tel:+13123131478">Call our demo line, (312) 313-1478</a>.</p>
       <dialog ref={dialogRef} className={styles.workDialog} aria-labelledby="work-dialog-title" onClose={() => setActiveKey("memory")}>
         <button type="button" className={styles.dialogClose} aria-label="Close details" onClick={() => dialogRef.current?.close()}>×</button>
         <span className={styles.kicker}>Our work</span>
