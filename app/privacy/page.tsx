@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav";
 import Link from "next/link";
 import Footer from "@/components/Footer";
+import { contact } from "@/content/contact";
 
 export const metadata = {
   title: "Privacy Policy - Limitless",
@@ -55,7 +56,7 @@ export default function PrivacyPage() {
               <p>
                 Limitless (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;)
                 builds AI receptionist, website, and automation services for
-                local businesses. We are based in Metamora, Illinois.
+                local businesses. Our mailing address is {contact.address.oneLine}.
               </p>
               <p>
                 This policy explains what we collect when you visit this site,
@@ -283,7 +284,11 @@ export default function PrivacyPage() {
               <p>
                 Questions about this policy, or a request about your information?
                 Email{" "}
-                <a href="mailto:limitlessgav@gmail.com">limitlessgav@gmail.com</a>.
+                <a href="mailto:limitlessgav@gmail.com">{contact.email}</a> or call{" "}
+                <a href={contact.phone.href}>{contact.phone.display}</a>.
+              </p>
+              <p>
+                Mail: {contact.name}, {contact.address.oneLine}
               </p>
               <p>
                 This page explains our practices in plain language. It is not

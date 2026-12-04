@@ -7,6 +7,7 @@ import SocialLinks from "@/components/SocialLinks";
 import Chapter from "@/components/experience/Chapter";
 import DotCloud from "@/components/experience/DotCloud";
 import { AskBellaButton } from "@/components/WorkTiles";
+import { contact } from "@/content/contact";
 import styles from "./consulting.module.css";
 
 export const metadata: Metadata = {
@@ -78,13 +79,14 @@ export default function Home() {
           </div>
         </Chapter>
 
-        <section className={`${styles.section} ${styles.contact}`} aria-labelledby="contact-title">
+        <section id="contact" className={`${styles.section} ${styles.contact}`} aria-labelledby="contact-title">
           <div className={`${styles.container} ${styles.contactGrid}`}>
             <div><span className={styles.kicker}>Contact</span><h2 id="contact-title">Let’s talk.</h2><p>Tell us what takes too much of your time. We’ll help you find a clear first step.</p></div>
             <div className={styles.contactDetails}>
               <div className={styles.actions}><Link href="/book" className={styles.pill}>Book a free audit</Link><AskBellaButton className={styles.textButton}>Ask Bella</AskBellaButton></div>
-              <a href="mailto:limitlessgav@gmail.com">limitlessgav@gmail.com</a>
-              <a href="tel:+13123131478" className={styles.pill}>Call our Front Desk Agent: (312) 313-1478</a>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              <a href={contact.phone.href}>Call us: {contact.phone.display}</a>
+              <a href={contact.demoPhone.href} className={styles.pill}>Hear our AI front desk demo: {contact.demoPhone.display}</a>
               <SocialLinks />
             </div>
           </div>

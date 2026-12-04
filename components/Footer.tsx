@@ -2,6 +2,7 @@ import Link from "next/link";
 import SocialLinks from "@/components/SocialLinks";
 import styles from "@/app/consulting.module.css";
 import { AskBellaButton } from "@/components/WorkTiles";
+import { contact } from "@/content/contact";
 
 export default function Footer() {
   return (
@@ -10,6 +11,13 @@ export default function Footer() {
         <div className={styles.footerIntro}>
           <Link href="/" className={styles.footerName}>∞ Limitless</Link>
           <p>Agentic solutions, made easy for the people running a business.</p>
+          <p>
+            {contact.address.oneLine}
+            <br />
+            <a href={contact.phone.href}>{contact.phone.display}</a>
+            <br />
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </p>
           <SocialLinks />
         </div>
         <div>

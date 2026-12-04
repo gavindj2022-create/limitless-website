@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav";
 import Link from "next/link";
 import Footer from "@/components/Footer";
+import { contact } from "@/content/contact";
 
 export const metadata = {
   title: "Terms of Service - Limitless",
@@ -76,7 +77,11 @@ export default function TermsPage() {
               <h3>Contact</h3>
               <p>
                 Questions? Email{" "}
-                <a href="mailto:limitlessgav@gmail.com">limitlessgav@gmail.com</a>.
+                <a href={`mailto:${contact.email}`}>{contact.email}</a> or call{" "}
+                <a href={contact.phone.href}>{contact.phone.display}</a>.
+              </p>
+              <p>
+                Mail: {contact.name}, {contact.address.oneLine}
               </p>
 
               <p style={{ marginTop: 32 }}>

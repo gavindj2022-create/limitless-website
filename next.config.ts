@@ -112,6 +112,7 @@ const nextConfig: NextConfig = {
       { source: "/api/billing-portal", destination: "/book", permanent: true },
       { source: "/api/auth/:path*", destination: "/book", permanent: true },
       { source: "/demos", destination: "/work", permanent: true },
+      { source: "/contact", destination: "/#contact", permanent: false },
     ];
   },
 };

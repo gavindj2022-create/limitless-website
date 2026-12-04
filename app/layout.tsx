@@ -3,6 +3,7 @@ import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import ConsentAnalytics from "@/components/ConsentAnalytics";
 import BellaChat from "@/components/BellaChat";
+import { contact } from "@/content/contact";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 
 const instrumentSans = Instrument_Sans({
@@ -50,8 +51,16 @@ const businessSchema = {
       "@id": "https://golimitlessagi.com/#business",
       name: "Limitless",
       url: "https://golimitlessagi.com",
-      email: "limitlessgav@gmail.com",
-      telephone: "+1-312-313-1478",
+      email: contact.email,
+      telephone: contact.phone.schema,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: contact.address.street,
+        addressLocality: contact.address.city,
+        addressRegion: contact.address.region,
+        postalCode: contact.address.postalCode,
+        addressCountry: contact.address.country,
+      },
       founder: { "@id": "https://golimitlessagi.com/#gavin-johnson" },
       areaServed: [
         { "@type": "AdministrativeArea", name: "Central Illinois" },
