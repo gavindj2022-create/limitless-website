@@ -58,6 +58,8 @@ test("terms match the offer", () => {
   const terms = flat("app/terms/page.tsx");
   assert.match(terms, /No contract/);
   assert.match(terms, /30-day money-back/);
+  assert.match(terms, /If you are not happy in your first 30 days, tell us and we refund your monthly fee\. The one-time Website fee is not covered\./);
+  assert.doesNotMatch(terms, /refund what you paid/);
   assert.match(terms, /Website[^.]*one-time/);
   assert.match(terms, /The website is free once you have paid 3 months of Gold\./);
   assert.match(terms, /If you cancel sooner, the site comes down or you pay \{website\.price\}\./);

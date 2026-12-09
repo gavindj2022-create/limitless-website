@@ -64,7 +64,8 @@ export default function TermsPage() {
               <h3>30-day money-back guarantee</h3>
               <p>
                 30-day money-back guarantee. If you are not happy in your first
-                30 days, tell us and we refund what you paid.
+                30 days, tell us and we refund your monthly fee. The one-time
+                Website fee is not covered.
               </p>
 
               <h3>Free website with Gold</h3>
