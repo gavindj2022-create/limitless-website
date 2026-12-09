@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
+import { BANNED_PATTERNS } from "../lib/site-content.ts";
 
 const root = process.cwd();
 
@@ -26,7 +27,20 @@ test("sitemap includes public consulting routes and robots hides private APIs", 
 });
 
 test("share assets remain present", () => {
-  for (const filename of ["opengraph-image.png", "twitter-image.png", "icon.png", "apple-icon.png"]) {
+  for (const filename of ["opengraph-image.tsx", "twitter-image.tsx", "icon.png", "apple-icon.png"]) {
     assert.equal(existsSync(join(root, "app", filename)), true, filename);
   }
+});
+
+test("share images are code-generated with the review headline and no banned words", () => {
+  for (const old of ["opengraph-image.png", "twitter-image.png"]) {
+    assert.equal(existsSync(join(root, "app", old)), false, `${old} must be gone`);
+  }
+  const og = readFileSync(join(root, "app/opengraph-image.tsx"), "utf8");
+  const tw = readFileSync(join(root, "app/twitter-image.tsx"), "utf8");
+  assert.match(og, /More 5-star reviews\. More calls from Google\./);
+  assert.match(og, /Reviews for local trades/);
+  for (const src of [og, tw]) for (const re of BANNED_PATTERNS) assert.doesNotMatch(src, re);
+  const layout = readFileSync(join(root, "app/layout.tsx"), "utf8");
+  assert.doesNotMatch(layout, /opengraph-image\.png|twitter-image\.png/);
 });

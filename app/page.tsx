@@ -47,7 +47,7 @@ export default function Home() {
               <p>We text your customers after every job. They leave Google reviews. You show up higher on Google Maps.</p>
               <div className={styles.actions}>
                 <Link href="/book" className={styles.lightPill}>Get my free 17-point audit</Link>
-                <Link href="/reviews" className={styles.outlinePill}>See the plans</Link>
+                <Link href="/reviews#plans" className={styles.outlinePill}>See the plans</Link>
               </div>
               <p>Live now for J.E. Ward, a junk removal company near Peoria.</p>
             </div>
@@ -75,7 +75,7 @@ export default function Home() {
             <p className="lead">Your phone fills with 5-stars while you work.</p>
             <div className={styles.actions}>
               <Link href="/book" className={styles.lightPill}>Get my free 17-point audit</Link>
-              <Link href="/reviews" className={styles.outlinePill}>See the plans</Link>
+              <Link href="/reviews#plans" className={styles.outlinePill}>See the plans</Link>
             </div>
           </div>
         </Chapter>

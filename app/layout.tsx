@@ -24,14 +24,6 @@ export const metadata: Metadata = {
       "We text your customers after every job. They leave Google reviews. You show up higher on Google Maps.",
     url: "/",
     siteName: "Limitless",
-    images: [
-      {
-        url: "/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Limitless: More 5-star reviews. More calls from Google. Gavin Johnson, founder.",
-      },
-    ],
     type: "website",
   },
   twitter: {
@@ -39,7 +31,6 @@ export const metadata: Metadata = {
     title: "Limitless | More Google reviews for local trades",
     description:
       "We text your customers after every job. They leave Google reviews. You show up higher on Google Maps.",
-    images: ["/twitter-image.png"],
   },
 };
 
