@@ -104,6 +104,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/build", destination: "/book", permanent: true },
       { source: "/leak-audit", destination: "/book", permanent: true },
+      // Retired pages (2026-12-09). Archived, not deleted.
+      { source: "/how-we-help", destination: "/reviews", permanent: true },
+      { source: "/roi", destination: "/reviews", permanent: true },
+      { source: "/hear-bella", destination: "/", permanent: true },
+      { source: "/privacy-security", destination: "/privacy", permanent: true },
       { source: "/dashboard/:path*", destination: "/book", permanent: true },
       { source: "/signin", destination: "/book", permanent: true },
       { source: "/sign-in", destination: "/book", permanent: true },

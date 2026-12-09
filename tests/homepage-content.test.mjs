@@ -35,7 +35,7 @@ test("work and book use only the approved replacement banners", () => {
 });
 
 test("the locked pages and global Bella mount exist", () => {
-  for (const path of ["how-we-help", "work", "about", "faq", "book", "privacy-security"]) {
+  for (const path of ["reviews", "services", "work", "about", "faq", "book", "privacy", "terms"]) {
     assert.match(read(`app/${path}/page.tsx`), /<Nav \/>/, `${path} must use the shared nav`);
   }
   assert.match(read("app/layout.tsx"), /<BellaChat \/>/);
@@ -46,7 +46,8 @@ test("the locked pages and global Bella mount exist", () => {
 test("retired product prices and checkout language are absent from consulting surfaces", () => {
   const files = [
     "app/page.tsx",
-    "app/how-we-help/page.tsx",
+    "app/reviews/page.tsx",
+    "app/services/page.tsx",
     "app/work/page.tsx",
     "app/about/page.tsx",
     "app/faq/page.tsx",

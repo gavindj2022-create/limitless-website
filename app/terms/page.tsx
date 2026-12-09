@@ -1,12 +1,14 @@
 import Nav from "@/components/Nav";
 import Link from "next/link";
 import Footer from "@/components/Footer";
-import { contact } from "@/content/contact";
+import { BRAND_NAME, CONTACT, PLANS } from "@/lib/site-content";
 
 export const metadata = {
   title: "Terms of Service - Limitless",
-  description: "The terms that govern use of Limitless services.",
+  description: "The terms for using Limitless services, including our text messages.",
 };
+
+const website = PLANS.find((plan) => plan.id === "website")!;
 
 export default function TermsPage() {
   return (
@@ -19,69 +21,134 @@ export default function TermsPage() {
             <div className="section-head">
               <span className="eyebrow">Legal</span>
               <h1>Terms of Service</h1>
-              <p className="lead">Last updated: October 1, 2026</p>
+              <p className="lead">Last updated: December 9, 2026</p>
             </div>
 
             <div className="legal-body">
               <p>
-                These terms govern your use of the Limitless website and
-                services. By using our site or agreeing to an engagement, you agree
+                These terms cover your use of the {BRAND_NAME} website and
+                services. By using our site or signing up for a plan, you agree
                 to them.
               </p>
 
               <h3>Our services</h3>
               <p>
-                Limitless provides AI strategy, done-for-you agentic solutions,
-                training, websites, and related services for businesses. The
-                specific scope of an engagement is what we agree with you in writing.
+                {BRAND_NAME} helps local trades get more Google reviews. After
+                each job, we text your customers and ask for a review. Every
+                customer gets asked. Higher plans add more, such as replies to
+                your reviews and texts to past customers. We also build websites.
               </p>
 
-              <h3>Scope and payment</h3>
+              <h3>Plans and prices</h3>
+              <ul>
+                {PLANS.map((plan) => (
+                  <li key={plan.id}>
+                    {plan.name}: {plan.price}
+                    {plan.cadence === "/mo" ? " per month" : " one-time"}
+                  </li>
+                ))}
+              </ul>
               <p>
-                The free audit is followed by a written plan and clear quote.
-                Work starts only after we agree on the scope, timing, and fees in
-                writing. Payment terms for that work appear in the proposal or
-                service agreement.
+                Monthly plans are billed each month, in advance. The Website plan
+                is a one-time payment of {website.price}. You can move to a
+                higher plan at any time.
               </p>
 
-              <h3>Acceptable use</h3>
+              <h3>No contract</h3>
               <p>
-                You agree not to misuse the services, including by attempting to
-                disrupt them, using them for unlawful purposes, or infringing
-                the rights of others. You are responsible for the accuracy of
-                the information you provide and for how you use delivered work.
+                No contract. Monthly plans run month to month. You can cancel at
+                any time by email or phone. Your plan stays on until the end of
+                the month you paid for.
+              </p>
+
+              <h3>30-day money-back guarantee</h3>
+              <p>
+                30-day money-back guarantee. If you are not happy in your first
+                30 days, tell us and we refund what you paid.
+              </p>
+
+              <h3>Free website with Gold</h3>
+              <p>
+                The website is free once you have paid 3 months of Gold. If you
+                cancel sooner, the site comes down or you pay {website.price}.
+              </p>
+
+              <h3>What you agree to</h3>
+              <p>
+                You only give us customers you are allowed to text. You tell us
+                right away if a customer asks you to stop. You give us true
+                information about your business. You do not use our services
+                for anything unlawful, or to harm or mislead anyone.
+              </p>
+              <p>
+                We never write fake reviews, and we never pay for reviews. Google
+                decides which reviews it shows. We do not control your rating.
+              </p>
+
+              <h3 id="text-messages">Text messages</h3>
+              <p>
+                <strong>Program name:</strong> Limitless updates.
+              </p>
+              <p>
+                <strong>What you get:</strong> If you check a text box on one of
+                our forms, we text you. Audit and appointment texts tell you
+                about your free audit and your calls with us. Message frequency
+                varies. Tips and offers texts share tips and deals, up to 4
+                msgs/month. You do not have to agree to texts to buy from us.
+              </p>
+              <p>
+                <strong>Costs:</strong> Msg and data rates may apply.
+              </p>
+              <p>
+                <strong>To stop:</strong> Reply STOP at any time. We send one
+                text to confirm, and then we stop.
+              </p>
+              <p>
+                <strong>For help:</strong> Reply HELP, email{" "}
+                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>, or call{" "}
+                <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a>.
+              </p>
+              <p>
+                Carriers are not liable for delayed or undelivered messages.
+              </p>
+              <p>
+                <strong>Your privacy:</strong> See our{" "}
+                <Link href="/privacy">Privacy Policy</Link>. Mobile numbers and
+                text opt-in data are never shared with or sold to anyone for
+                marketing.
               </p>
 
               <h3>Disclaimers</h3>
               <p>
                 Our services are provided &quot;as is.&quot; We work hard to keep
-                them reliable, but we do not guarantee specific business results,
-                uninterrupted availability, or that the services will be
-                error-free.
+                them working well. We do not promise a set number of reviews, a
+                set ranking on Google, or that the services will never have
+                errors or downtime.
               </p>
 
-              <h3>Limitation of liability</h3>
+              <h3>Limit of liability</h3>
               <p>
-                To the extent permitted by law, Limitless is not liable for
+                As far as the law allows, {BRAND_NAME} is not liable for
                 indirect, incidental, or consequential damages. Our total
-                liability for any claim is limited to the amount you paid us in
-                the three months before the claim arose.
+                liability for any claim is limited to what you paid us in the 3
+                months before the claim.
               </p>
 
               <h3>Changes</h3>
               <p>
-                We may update these terms from time to time. Continued use after
-                changes take effect means you accept the updated terms.
+                We may update these terms. We will change the date at the top
+                when we do. If you keep using our services after a change, you
+                accept the new terms.
               </p>
 
               <h3>Contact</h3>
               <p>
                 Questions? Email{" "}
-                <a href={`mailto:${contact.email}`}>{contact.email}</a> or call{" "}
-                <a href={contact.phone.href}>{contact.phone.display}</a>.
+                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> or call{" "}
+                <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a>.
               </p>
               <p>
-                Mail: {contact.name}, {contact.address.oneLine}
+                Mail: {BRAND_NAME}, {CONTACT.address}
               </p>
 
               <p style={{ marginTop: 32 }}>

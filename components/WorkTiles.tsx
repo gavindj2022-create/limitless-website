@@ -1,14 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
 import styles from "@/app/consulting.module.css";
 import BuildLoop, { type BuildKind } from "@/components/BuildLoops";
-
-// Opens the "Questions?" bubble. Kept under this name so other pages that import it keep working.
-export function AskBellaButton({ children, className, prompt }: { children: ReactNode; className?: string; prompt?: string }) {
-  return <button type="button" className={className} onClick={() => window.dispatchEvent(new CustomEvent("chat:open", { detail: prompt ? { prompt } : undefined }))}>{children}</button>;
-}
 
 function Loop({ kind }: { kind: BuildKind }) {
   return <BuildLoop kind={kind} />;

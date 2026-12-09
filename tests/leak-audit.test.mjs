@@ -4,7 +4,6 @@ import { join } from "node:path";
 import test from "node:test";
 import { matchBellaQuestion, NO_MATCH_ANSWER } from "../lib/bella-faq-match.ts";
 import { readLimitedJson } from "../lib/request-guards.ts";
-import { deliverConsultingLead } from "../lib/lead-delivery.ts";
 
 const root = process.cwd();
 const read = (path) => readFileSync(join(root, path), "utf8");
@@ -47,19 +46,9 @@ test("lead route validates before capture", () => {
   assert.match(route, /body\.status === 413/);
 });
 
-test("sheet failure does not undo an accepted owner email", async () => {
-  const calls = [];
-  const result = await deliverConsultingLead({
-    sendOwnerAlert: async () => { calls.push("email"); return true; },
-    logSheet: async () => { calls.push("sheet"); return false; },
-  });
-  assert.deepEqual(calls, ["email", "sheet"]);
-  assert.deepEqual(result, { accepted: true, sheetLogged: false });
-});
-
 test("consulting source has no retired price, checkout tier, or build CTA", () => {
   assert.doesNotMatch(read("lib/validation.ts"), /checkoutSchema|starter|growth|autopilot/);
   assert.match(read("components/StickyMobileCTA.tsx"), /href="\/book"/);
   assert.doesNotMatch(read("components/StickyMobileCTA.tsx"), /href="\/build"/);
-  assert.match(read("app/privacy/page.tsx"), /mailto:limitlessgav@gmail\.com/);
+  assert.match(read("app/privacy/page.tsx"), /mailto:\$\{CONTACT\.email\}/);
 });

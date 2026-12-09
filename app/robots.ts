@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/hear-bella"],
+      disallow: ["/api/"],
     },
     sitemap: "https://golimitlessagi.com/sitemap.xml",
   };

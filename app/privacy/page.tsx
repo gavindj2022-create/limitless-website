@@ -1,23 +1,23 @@
 import Nav from "@/components/Nav";
 import Link from "next/link";
 import Footer from "@/components/Footer";
-import { contact } from "@/content/contact";
+import { BRAND_NAME, CONTACT } from "@/lib/site-content";
 
 export const metadata = {
   title: "Privacy Policy - Limitless",
   description:
-    "How Limitless collects, uses, and protects your information, including how our AI receptionist handles phone calls, recordings, and transcripts.",
+    "How Limitless collects, uses, and protects your information, including the text messages we send.",
 };
 
 const SECTIONS = [
   ["who-we-are", "1. Who we are"],
   ["information-we-collect", "2. Information we collect"],
-  ["ai-receptionist", "3. Calls handled by our AI receptionist"],
-  ["how-we-use", "4. How we use information"],
-  ["sharing", "5. How we share information"],
-  ["subprocessors", "6. Service providers we use"],
-  ["client-data", "7. If you are a Limitless client"],
-  ["cookies", "8. Cookies and analytics"],
+  ["text-messages", "3. Text messages"],
+  ["client-customers", "4. Texts we send for businesses we work with"],
+  ["how-we-use", "5. How we use information"],
+  ["sharing", "6. How we share information"],
+  ["service-providers", "7. Service providers we use"],
+  ["cookies", "8. Cookies and site stats"],
   ["retention", "9. How long we keep information"],
   ["security", "10. Security"],
   ["your-rights", "11. Your choices and rights"],
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
             <div className="section-head">
               <span className="eyebrow">Legal</span>
               <h1>Privacy Policy</h1>
-              <p className="lead">Last updated: October 1, 2026</p>
+              <p className="lead">Last updated: December 9, 2026</p>
             </div>
 
             <div className="legal-body">
@@ -54,221 +54,190 @@ export default function PrivacyPage() {
 
               <h3 id="who-we-are">1. Who we are</h3>
               <p>
-                Limitless (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;)
-                builds AI receptionist, website, and automation services for
-                local businesses. Our mailing address is {contact.address.oneLine}.
+                {BRAND_NAME} (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;)
+                helps local trades get more Google reviews. We text a
+                business&apos;s customers after each job and ask for a review. We
+                also build websites. Our mailing address is {CONTACT.address}.
               </p>
               <p>
                 This policy explains what we collect when you visit this site,
-                contact us, or become a client. It also explains what happens to
-                phone calls answered by our AI receptionist, which is the part
-                most people want to understand, so we have given it its own
-                section below.
+                fill out a form, text or call us, or become a client. It also
+                explains how we handle mobile numbers and text messages.
               </p>
 
               <h3 id="information-we-collect">2. Information we collect</h3>
               <p>
-                <strong>Information you give us.</strong> When you submit a
-                contact form, ask Bella a question, book a call, or run the ROI
-                calculator, we collect what you
-                enter, typically your name, business name, email address, phone
-                number, and anything you write in a message field.
+                <strong>Information you give us.</strong> When you fill out a
+                form, book a call, or ask a question in the chat box, we collect
+                what you enter. This is usually your name, business name, email,
+                mobile number, and anything you write in a message box.
               </p>
               <p>
-                <strong>Bella chat information.</strong> Bella uses what you type
-                to answer a question or complete a mini audit. General questions
-                are logged without names or email addresses. If you choose to
-                pass a mini audit to Gavin, we collect the name and email address
-                you submit with it.
+                <strong>Your text choices.</strong> Our forms have two text
+                boxes. Both start unchecked. We save which boxes you checked, the
+                time, and the page you were on. That is our record of your
+                choice.
               </p>
               <p>
-                <strong>Information collected automatically.</strong> Our
-                hosting provider logs standard technical information such as IP
-                address, browser type, pages requested, and timestamps. This is
-                used to keep the site running and secure.
+                <strong>Chat box questions.</strong> We keep the questions people
+                type in the chat box so we can answer them better. We do not ask
+                for your name or email there.
               </p>
               <p>
-                <strong>Call information.</strong> If you call a phone number
-                operated by us, including our demo line, see section 3.
+                <strong>Information collected on its own.</strong> Our website
+                host logs basic technical details such as IP address, browser
+                type, pages visited, and the time. We use this to keep the site
+                running and safe.
               </p>
 
-              <h3 id="ai-receptionist">
-                3. Calls handled by our AI receptionist
+              <h3 id="text-messages">3. Text messages</h3>
+              <p>
+                We only text you if you check a box on one of our forms, or if
+                you text us first. You do not have to agree to texts to get your
+                free audit or to buy from us.
+              </p>
+              <p>
+                <strong>Audit and appointment texts.</strong> If you check this
+                box, we text you about your audit and appointments. Message
+                frequency varies.
+              </p>
+              <p>
+                <strong>Tips and offers.</strong> If you check this box, we send
+                tips and offers by text. Up to 4 msgs/month.
+              </p>
+              <p>
+                Msg and data rates may apply. Reply STOP to stop getting texts at
+                any time. Reply HELP for help, or contact us using section 14.
+                After you reply STOP, we send one last text to confirm, and then
+                we stop.
+              </p>
+              <p>
+                <strong>
+                  Mobile numbers and text opt-in data are never shared with or
+                  sold to third parties or affiliates for marketing or
+                  promotional purposes.
+                </strong>{" "}
+                This comes before anything else in this policy. Section 6 does
+                not cover your mobile number or your text opt-in data for any
+                marketing use. Our texting provider uses them only to send the
+                texts you asked for.
+              </p>
+
+              <h3 id="client-customers">
+                4. Texts we send for businesses we work with
               </h3>
               <p>
-                Our AI receptionist product (&quot;Bella&quot;) answers phone
-                calls. This section applies both to our own demo line and to
-                calls answered on behalf of a client business.
+                When a business hires us, we text that business&apos;s customers
+                after a job. The text asks for a Google review. Every customer
+                gets asked. The text says which business it is from.
               </p>
               <p>
-                <strong>Calls are recorded and transcribed.</strong> When Bella
-                answers a call, the audio of that call is recorded and stored, a
-                written transcript is generated and stored, and a summary of the
-                call may be produced and sent to the business owner. This
-                happens on every call, not on a sample.
+                The business gives us its customers&apos; names and numbers. The
+                business must have their permission to text them. Customers can
+                reply STOP at any time, and we stop texting them for that
+                business.
               </p>
               <p>
-                <strong>What is captured.</strong> A recording and transcript
-                will contain whatever the caller says, which commonly includes
-                their name, phone number, address, the reason for their call,
-                and scheduling details. Callers should not share payment card
-                numbers, government identification numbers, or medical details
-                with an AI receptionist, and Bella is not designed to request
-                them.
-              </p>
-              <p>
-                <strong>Consent to recording.</strong> Illinois and several
-                other states require that all parties to a call consent to it
-                being recorded. Where we operate a number, we are responsible
-                for disclosing recording at the start of the call. Where we
-                configure Bella for a client business, the client is responsible
-                for ensuring calls to their number are disclosed and handled in
-                line with the laws that apply to them, and we will help
-                configure that disclosure. If you are on a call and do not
-                consent to being recorded, say so and end the call, and you may
-                contact us using section 14 to request deletion.
-              </p>
-              <p>
-                <strong>Where call data goes.</strong> Call audio, transcripts,
-                and logs are processed and stored by our voice infrastructure
-                provider, Retell AI, and the voice itself is generated by
-                ElevenLabs. Calls are carried by our telephony provider. These
-                providers process this information so we can deliver the
-                service. See section 6.
-              </p>
-              <p>
-                <strong>How we use call data.</strong>{" "}
-                We use it to deliver the
-                service, pass messages and bookings to the business, monitor
-                call quality and uptime, and diagnose faults. We do not sell
-                call recordings or transcripts, and we do not use a client
-                business&apos;s call recordings to train third-party AI models
-                for our own benefit.
+                We use those numbers only to send that business&apos;s messages.
+                We never sell them, and we never use them for our own marketing.
+                That customer information belongs to the business, not to us.
+                The business can ask us to send it back or delete it at any time.
               </p>
 
-              <h3 id="how-we-use">4. How we use information</h3>
+              <h3 id="how-we-use">5. How we use information</h3>
               <p>
-                We use information to respond to inquiries, deliver and support
-                our services, process payments, send service-related messages,
-                meet legal and accounting obligations, and improve what we
-                offer. We do not sell your personal information.
+                We use information to answer you, run your free audit, book
+                calls, deliver our service, send the texts and emails you asked
+                for, send bills, keep the site safe, and follow the law.
               </p>
               <p>
-                We will only send you marketing email if you asked us to or
-                enquired about our services, and every such message includes a
-                way to opt out.
-              </p>
-
-              <h3 id="sharing">5. How we share information</h3>
-              <p>
-                We share information with the service providers listed in
-                section 6, and only as far as they need it to do their job for
-                us. We may also disclose information where we are legally
-                required to, or to protect our rights, safety, or property. If
-                our business is ever sold or merged, information may transfer as
-                part of that transaction, and we will say so here first.
-              </p>
-              <p>We do not sell your personal information to anyone.</p>
-
-              <h3 id="subprocessors">6. Service providers we use</h3>
-              <p>
-                These are the third parties that may process information on our
-                behalf:
-              </p>
-              <p>
-                <strong>Retell AI</strong>: voice agent orchestration, call
-                recording, transcription, and call logs.
-                <br />
-                <strong>ElevenLabs</strong>: synthetic voice generation for
-                calls.
-                <br />
-                <strong>Our telephony provider</strong>: carrying phone calls
-                and text messages.
-                <br />
-                <strong>Anthropic</strong>: Bella&apos;s optional mini-audit answers.
-                <br />
-                <strong>Vercel</strong>: website hosting, request logs, and
-                privacy-minded site analytics.
-                <br />
-                <strong>Resend</strong>: lead notification and transactional email.
-                <br />
-                <strong>Google</strong>: the booking calendar, video meetings,
-                and the private lead sheet when its connection is enabled.
-              </p>
-              <p>
-                We may change providers as the product develops. Material
-                changes will be reflected here.
+                We only send you marketing email if you asked for it or asked
+                about our services. Every one of those emails has a way to opt
+                out.
               </p>
 
-              <h3 id="client-data">7. If you are a Limitless client</h3>
+              <h3 id="sharing">6. How we share information</h3>
               <p>
-                When we run an AI receptionist, website, or automation for your
-                business, information about <em>your</em> customers belongs to
-                you, not to us. We process it to deliver the service you have
-                asked for, on your instructions.
+                We share information with the service providers in section 7,
+                and only what they need to do their job for us. We may also share
+                information when the law requires it, or to protect our rights,
+                safety, or property. If our business is ever sold or merged,
+                information may move as part of that sale. We will say so here
+                first.
               </p>
               <p>
-                You can ask us at any time to export your call recordings,
-                transcripts, and lead records, or to delete them. If you stop
-                working with us, we will delete or return your customer data on
-                request, other than what we must retain for legal, tax, or
-                accounting reasons.
-              </p>
-              <p>
-                You are responsible for telling your own customers that calls to
-                your business are answered by an AI assistant and recorded,
-                where the law requires it. We will help you configure that
-                disclosure, but we cannot give you legal advice, and you should
-                confirm your obligations with your own attorney.
+                We do not sell your personal information to anyone. Section 3
+                covers mobile numbers and text opt-in data.
               </p>
 
-              <h3 id="cookies">8. Cookies and analytics</h3>
+              <h3 id="service-providers">7. Service providers we use</h3>
+              <p>These companies may handle information for us:</p>
               <p>
-                We do not set our own cookies at launch. Vercel Analytics gives
-                us aggregate site measurements without an advertising profile.
-                GTM and Meta Pixel stay off unless we add a consent choice first.
-                We do not sell browsing data.
+                <strong>Our website host</strong>: runs this site, keeps request
+                logs, and counts visits.
+                <br />
+                <strong>Our email provider</strong>: sends form alerts to us and
+                replies to you.
+                <br />
+                <strong>Our customer database and texting provider</strong>:
+                stores contact details and your text choices, and sends and
+                receives our texts.
+                <br />
+                <strong>Our spreadsheet provider</strong>: holds a private list
+                of form requests and chat box questions.
+                <br />
+                <strong>Our calendar and video call provider</strong>: books and
+                runs calls with you.
+              </p>
+              <p>
+                We may change providers over time. If the change matters, we
+                will update this page.
+              </p>
+
+              <h3 id="cookies">8. Cookies and site stats</h3>
+              <p>
+                We do not set our own cookies. Our website host counts visits
+                without building an ad profile of you. If we ever add ad or
+                tracking tools, they only load after you say yes. We do not sell
+                browsing data.
               </p>
 
               <h3 id="retention">9. How long we keep information</h3>
               <p>
-                Leads and enquiries are kept until you ask us to delete them.
-                General Bella questions are stored without names or email
-                addresses. Call recordings and
-                transcripts are kept for as long as the client business needs
-                them for its own records, and are deleted on request. You can ask
-                us to delete your information sooner at any time.
+                We keep form requests and contact details until you ask us to
+                delete them. We keep records of your text choices for as long as
+                the law requires. Chat box questions are kept without names or
+                emails. You can ask us to delete your information sooner at any
+                time.
               </p>
 
               <h3 id="security">10. Security</h3>
               <p>
-                We use encrypted connections, access controls, and reputable
-                infrastructure providers to protect information. No system is
-                perfectly secure, and we cannot guarantee absolute security, but
-                if a breach affects your information we will tell you and the
-                relevant authorities as the law requires.
+                We use secure connections, access controls, and trusted
+                providers to protect information. No system is perfectly safe.
+                If a breach affects your information, we will tell you and the
+                right authorities, as the law requires.
               </p>
 
               <h3 id="your-rights">11. Your choices and rights</h3>
               <p>
-                You can ask us to give you a copy of the personal information we
-                hold about you, correct it if it is wrong, delete it, or stop
-                using it for a particular purpose. You can also opt out of
-                non-essential email at any time. Email us using section 14 and we
-                will respond within a reasonable period, and within any deadline
-                the law sets.
+                You can ask for a copy of the information we hold about you. You
+                can ask us to fix it, delete it, or stop using it for something.
+                You can opt out of marketing email at any time, and reply STOP to
+                any text. Contact us using section 14 and we will respond within
+                a fair time, and within any deadline the law sets.
               </p>
               <p>
-                Depending on where you live, you may have additional rights under
-                laws such as the CCPA or GDPR. We honor those requests regardless
-                of where you are.
+                Depending on where you live, you may have more rights under laws
+                such as the CCPA or GDPR. We honor those requests wherever you
+                are.
               </p>
 
               <h3 id="children">12. Children&apos;s privacy</h3>
               <p>
-                Our services are for businesses and are not directed at children
+                Our services are for businesses. They are not meant for children
                 under 13. We do not knowingly collect their information. If you
-                believe a child has given us information, contact us and we will
+                think a child has given us information, contact us and we will
                 delete it.
               </p>
 
@@ -276,24 +245,21 @@ export default function PrivacyPage() {
               <p>
                 We will update this page when our practices change, and we will
                 change the &quot;last updated&quot; date at the top. If a change
-                is significant, we will make that clear rather than quietly
-                editing the text.
+                is big, we will make that clear.
               </p>
 
               <h3 id="contact">14. Contact us</h3>
               <p>
                 Questions about this policy, or a request about your information?
-                Email{" "}
-                <a href="mailto:limitlessgav@gmail.com">{contact.email}</a> or call{" "}
-                <a href={contact.phone.href}>{contact.phone.display}</a>.
+                Email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> or
+                call <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a>.
               </p>
               <p>
-                Mail: {contact.name}, {contact.address.oneLine}
+                Mail: {BRAND_NAME}, {CONTACT.address}
               </p>
               <p>
-                This page explains our practices in plain language. It is not
-                legal advice, and it is not a substitute for advice from your own
-                attorney about your obligations.
+                This page explains our practices in plain words. It is not legal
+                advice.
               </p>
 
               <p style={{ marginTop: 32 }}>

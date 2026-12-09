@@ -17,13 +17,14 @@ test("root metadata and schema describe the review service", () => {
   assert.match(layout, /https:\/\/www\.linkedin\.com\/in\/gavin-johnson-lkdn\//);
 });
 
-test("sitemap includes public consulting routes and robots hides private APIs", () => {
+test("sitemap includes public routes and robots hides private APIs", () => {
   const sitemap = readFileSync(join(root, "app/sitemap.ts"), "utf8");
-  for (const route of ["/how-we-help", "/work", "/about", "/faq", "/book", "/privacy-security"]) assert.match(sitemap, new RegExp(route));
-  assert.doesNotMatch(sitemap, /hear-bella/);
+  for (const route of ["/reviews", "/services", "/work", "/about", "/faq", "/book", "/privacy"]) assert.match(sitemap, new RegExp(`"${route}"`));
+  assert.doesNotMatch(sitemap, /hear-bella|how-we-help|privacy-security|"\/roi"/);
   const robots = readFileSync(join(root, "app/robots.ts"), "utf8");
   assert.match(robots, /"\/api\/"/);
-  assert.match(robots, /"\/hear-bella"/);
+  // Retired pages redirect, so crawlers must be allowed to follow them.
+  assert.doesNotMatch(robots, /hear-bella/);
 });
 
 test("share assets remain present", () => {

@@ -4,6 +4,7 @@ import "./globals.css";
 import ConsentAnalytics from "@/components/ConsentAnalytics";
 import BellaChat from "@/components/BellaChat";
 import { contact } from "@/content/contact";
+import { PLANS } from "@/lib/site-content";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 
 const instrumentSans = Instrument_Sans({
@@ -60,6 +61,25 @@ const businessSchema = {
         { "@type": "City", name: "Eureka, Illinois" },
         { "@type": "VirtualLocation", name: "Online" },
       ],
+      // One Offer per plan, built from PLANS so prices are never retyped here.
+      makesOffer: PLANS.map((plan) => ({
+        "@type": "Offer",
+        name: `${plan.name} plan`,
+        price: plan.price.replace(/[^0-9.]/g, ""),
+        priceCurrency: "USD",
+        ...(plan.cadence === "/mo"
+          ? {
+              priceSpecification: {
+                "@type": "UnitPriceSpecification",
+                price: plan.price.replace(/[^0-9.]/g, ""),
+                priceCurrency: "USD",
+                unitText: "month",
+              },
+            }
+          : {}),
+        itemOffered: { "@type": "Service", name: `${plan.name} plan`, description: plan.bullets.join(". ") },
+        url: "https://golimitlessagi.com/reviews#plans",
+      })),
     },
     {
       "@type": "Person",
