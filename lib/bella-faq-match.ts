@@ -1,35 +1,42 @@
 import { bellaExtraItems, faqItems } from "../content/faq.ts";
+import { CONTACT } from "./site-content.ts";
 
-export const PRICE_ANSWER = "The audit is free. After it you get a written plan with a clear quote.";
-export const NO_MATCH_ANSWER = "I'm not sure on that one. Want me to run a free mini audit, or should I pass it to Gavin?";
-export const GREETING_ANSWER = "Hi! I'm Bella, the Limitless front desk agent. Ask me what we do, what it costs, or how the free audit works.";
+// Internal file name only. Nothing here is shown to visitors except the canned replies below.
+export const GREETING_ANSWER = "Hi! Ask me what we do, what it costs, or how setup works.";
+export const NO_MATCH_ANSWER = `I'm not sure on that one. Ask Gavin: call ${CONTACT.phoneDisplay} or get your free audit.`;
 
-export type BellaChip = { label: string; action: "ask" | "audit" | "book" | "call"; value?: string };
+export type BellaChip = { label: string; action: "ask" | "book" | "call"; value?: string };
 export type BellaReply = { reply: string; matchId: string | null; chips: BellaChip[] };
 
 const words = (value: string) => value.toLowerCase().normalize("NFKC").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
 const related: BellaChip[] = [
-  { label: "Run my free mini audit", action: "audit" },
-  { label: "Book a free audit", action: "book" },
+  { label: "Get my free audit", action: "book" },
+];
+
+const noMatchChips: BellaChip[] = [
+  { label: "Get my free audit", action: "book" },
+  { label: "Call Gavin", action: "call" },
 ];
 
 const askChips: BellaChip[] = [
   { label: "What do you do?", action: "ask", value: "What do you do?" },
   { label: "How much does it cost?", action: "ask", value: "How much does it cost?" },
-  { label: "Run my free mini audit", action: "audit" },
+  { label: "How fast is setup?", action: "ask", value: "How fast is setup?" },
+  { label: "Get my free audit", action: "book" },
 ];
 
 const PRICE = /\b(?:how much|price|prices|pricing|cost|costs|fee|fees|charge|charges|expensive|cheap|afford|budget|rates?)\b|\b(?:monthly|per month) (?:fee|cost|price|charge)\b|\bis (?:it|the audit|the call|this) free\b|\bfree (?:audit|consultation|call)\b/;
-const GREETING = /^(?:hi|hey|hello|yo|hiya|good (?:morning|afternoon|evening)|sup|whats up)(?: there| bella)?$/;
+const GREETING = /^(?:hi|hey|hello|yo|hiya|good (?:morning|afternoon|evening)|sup|whats up)(?: there)?$/;
 const items = [...faqItems, ...bellaExtraItems];
+const costItem = faqItems.find((item) => item.id === "cost");
 
 export function matchBellaQuestion(message: string): BellaReply {
   const normalized = words(message.slice(0, 1000));
   const padded = ` ${normalized} `;
   if (!normalized) return { reply: GREETING_ANSWER, matchId: "greeting", chips: askChips };
   if (GREETING.test(normalized)) return { reply: GREETING_ANSWER, matchId: "greeting", chips: askChips };
-  if (PRICE.test(normalized)) return { reply: PRICE_ANSWER, matchId: "cost", chips: related };
+  if (costItem && PRICE.test(normalized)) return { reply: costItem.answer, matchId: "cost", chips: related };
 
   let best: { id: string; answer: string; score: number } | null = null;
   for (const item of items) {
@@ -43,5 +50,5 @@ export function matchBellaQuestion(message: string): BellaReply {
     if (score >= 2 && (!best || score > best.score)) best = { id: item.id, answer: item.answer, score };
   }
   if (best) return { reply: best.answer, matchId: best.id, chips: related };
-  return { reply: NO_MATCH_ANSWER, matchId: null, chips: related };
+  return { reply: NO_MATCH_ANSWER, matchId: null, chips: noMatchChips };
 }

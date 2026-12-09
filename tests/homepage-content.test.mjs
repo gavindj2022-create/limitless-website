@@ -58,7 +58,7 @@ test("retired product prices and checkout language are absent from consulting su
   const source = files.map(read).join("\n");
   assert.doesNotMatch(source, /\$(?:29|199|499)\b/);
   assert.doesNotMatch(source, /Stripe|checkout|pricing tier/i);
-  assert.match(read("app/about/page.tsx"), /\$" \/><span>Our own rental business in 2025/);
+  assert.doesNotMatch(read("app/about/page.tsx"), /92873|Our own rental business in 2025/);
 });
 
 test("social links hide the unverified Facebook slug", () => {

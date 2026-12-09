@@ -23,27 +23,13 @@ export const auditClaimSchema = z.object({
 
 export type AuditClaim = z.infer<typeof auditClaimSchema>;
 
-const bellaAnswer = z.string().trim().max(500);
-export const bellaRequestSchema = z.discriminatedUnion("action", [
-  z.object({
-    action: z.literal("ask"),
-    message: z.string().trim().min(1).max(600),
-    page: z.string().max(160).regex(/^\/(?!\/)/).optional().default("/"),
-  }),
-  z.object({
-    action: z.literal("audit"),
-    page: z.string().max(160).regex(/^\/(?!\/)/).optional().default("/"),
-    sessionId: z.uuid(),
-    answers: z.object({
-      businessType: bellaAnswer.optional(),
-      timeSink: bellaAnswer.optional(),
-      leadHandling: bellaAnswer.optional(),
-      currentTools: bellaAnswer.optional(),
-    }),
-  }),
-]);
+export const chatRequestSchema = z.object({
+  action: z.literal("ask"),
+  message: z.string().trim().min(1).max(600),
+  page: z.string().max(160).regex(/^\/(?!\/)/).optional().default("/"),
+});
 
-export type BellaRequest = z.infer<typeof bellaRequestSchema>;
+export type ChatRequest = z.infer<typeof chatRequestSchema>;
 
 /** Validation result types */
 type ValidationSuccess<T> = {

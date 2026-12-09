@@ -6,14 +6,14 @@ import Footer from "@/components/Footer";
 import WorkTiles from "@/components/WorkTiles";
 import styles from "@/app/consulting.module.css";
 
-export const metadata: Metadata = { title: "Our work | Limitless", description: "Real websites, agents, and business systems built by Limitless.", alternates: { canonical: "/work" } };
+export const metadata: Metadata = { title: "Our work | Google reviews for local trades | Limitless", description: "See the Google review texts and website we run for J.E. Ward, a junk removal company near Peoria.", alternates: { canonical: "/work" } };
 
 export default function WorkPage() {
   return <>
     <a href="#main" className="skip">Skip to content</a><Nav />
     <main id="main" className={styles.pageMain}>
       <section className={styles.sectionSmall}><div className={styles.container}>
-        <div className={styles.pageHead}><span className={styles.kicker}>Our work</span><h1>Real things we’ve built.</h1><p>Built for owners like these.</p></div>
+        <div className={styles.pageHead}><span className={styles.kicker}>Our work</span><h1>Real work for real trades.</h1><p>Built for owners like these.</p></div>
         <div className={styles.workBanner}>
           <Image
             src="/consulting/work-banner-team-v2.webp"
@@ -26,7 +26,7 @@ export default function WorkPage() {
         </div>
         <WorkTiles />
       </div></section>
-      <section className={`${styles.section} ${styles.endCta}`}><div className={styles.container}><h2>Want something like this for your business?</h2><div className={styles.actions}><Link href="/book" className={styles.pill}>Book a free audit</Link></div><Link href="/" className={styles.backHome}>Back to home</Link></div></section>
+      <section className={`${styles.section} ${styles.endCta}`}><div className={styles.container}><h2>Want more Google reviews for your business?</h2><div className={styles.actions}><Link href="/book" className={styles.pill}>Book a free audit</Link></div><Link href="/" className={styles.backHome}>Back to home</Link></div></section>
     </main><Footer />
   </>;
 }

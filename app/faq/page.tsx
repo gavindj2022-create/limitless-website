@@ -7,8 +7,8 @@ import { faqItems } from "@/content/faq";
 import styles from "@/app/consulting.module.css";
 
 export const metadata: Metadata = {
-  title: "FAQ | Limitless",
-  description: "Plain answers about Limitless AI audits, builds, training, data, tools, cost, and timing.",
+  title: "FAQ | Google reviews for local trades | Limitless",
+  description: "Plain answers about Google reviews for local trades: what your customer gets, cost, contract, and how fast setup is.",
   alternates: { canonical: "/faq" },
 };
 
@@ -44,9 +44,6 @@ export default function FaqPage() {
                 <details key={item.id}>
                   <summary>{item.question}</summary>
                   <p>{item.answer}</p>
-                  {item.id === "data" && (
-                    <Link href="/privacy-security" className={styles.pill}>Read our privacy and security →</Link>
-                  )}
                 </details>
               ))}
             </div>
