@@ -62,7 +62,7 @@ export default function StickyMobileCTA() {
   return (
     <div className={`sticky-cta${shown ? " on" : ""}`} aria-hidden={!shown}>
       <a href="/book" className="btn btn-world sticky-cta-btn" tabIndex={shown ? 0 : -1}>
-        Book a free audit
+        Free audit
         <svg
           width="18"
           height="18"

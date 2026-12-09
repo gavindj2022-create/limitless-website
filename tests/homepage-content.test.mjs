@@ -13,11 +13,12 @@ test("home uses the founder hero and keeps the locked short site map", () => {
   assert.match(home, /styles\.founderHero/);
   assert.doesNotMatch(home, /hero-counter-loop/);
   assert.match(home, /<DotCloud \/>/);
-  assert.match(home, /AI\. Made Simple\./);
-  assert.match(home, /We find the busywork, build agents to handle it, and teach your team to run them\./);
-  assert.match(home, /Where are you with AI\?/);
+  assert.match(home, /More 5-star reviews\. More calls from Google\./);
+  assert.match(home, /Get my free 17-point audit/);
+  assert.match(home, /Live now for J\.E\. Ward, a junk removal company near Peoria\./);
+  assert.match(home, /Wake up to new reviews\./);
   assert.match(home, /film="\/media\/dawn"/);
-  assert.match(home, /Wake up ahead\./);
+  assert.doesNotMatch(home, /AI\. Made Simple|Where are you with AI\?|Agentic solutions|Bella/);
   assert.doesNotMatch(home, /gavin-client-hero|owner-audit|owner-salon|owner-contractor/);
   assert.doesNotMatch(home, /pricing|id="faq"|id="about"/i);
 });
@@ -64,4 +65,12 @@ test("social links hide the unverified Facebook slug", () => {
   const socialConfig = read("content/socials.ts");
   assert.match(socialConfig, /name: "Facebook", href: ""/);
   assert.match(read("components/SocialLinks.tsx"), /filter\(\(social\) => social\.href\)/);
+});
+
+test("nav links the review service and a free audit button", () => {
+  const nav = read("components/Nav.tsx");
+  assert.match(nav, /label: "Google Review Agent", href: "\/reviews"/);
+  assert.match(nav, /label: "Services", href: "\/services"/);
+  for (const l of ["Our work", "About", "FAQ"]) assert.match(nav, new RegExp(`label: "${l}"`));
+  assert.match(nav, /href="\/book"[^>]*>Free audit</);
 });

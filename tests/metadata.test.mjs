@@ -5,9 +5,10 @@ import test from "node:test";
 
 const root = process.cwd();
 
-test("root metadata and schema describe the consulting brand", () => {
+test("root metadata and schema describe the review service", () => {
   const layout = readFileSync(join(root, "app/layout.tsx"), "utf8");
-  assert.match(layout, /Founder-led AI audits/);
+  assert.match(layout, /Limitless \| More Google reviews for local trades/);
+  assert.doesNotMatch(layout, /Agentic|Founder-led AI/);
   assert.match(layout, /"@type": "ProfessionalService"/);
   assert.match(layout, /"@type": "Person"/);
   assert.match(layout, /Gavin Johnson/);

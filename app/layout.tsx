@@ -15,13 +15,13 @@ const instrumentSans = Instrument_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://golimitlessagi.com"),
-  title: "Limitless | Agentic solutions made easy",
+  title: "Limitless | More Google reviews for local trades",
   description:
-    "Founder-led AI audits, done-for-you agentic solutions, and one-on-one training for small-business owners.",
+    "We text your customers after every job. They leave Google reviews. You show up higher on Google Maps.",
   openGraph: {
-    title: "Limitless | Agentic solutions made easy",
+    title: "Limitless | More Google reviews for local trades",
     description:
-      "Founder-led AI audits, done-for-you agentic solutions, and one-on-one training for small-business owners.",
+      "We text your customers after every job. They leave Google reviews. You show up higher on Google Maps.",
     url: "/",
     siteName: "Limitless",
     images: [
@@ -29,16 +29,16 @@ export const metadata: Metadata = {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Limitless: AI. Made Simple. Gavin Johnson, founder.",
+        alt: "Limitless: More 5-star reviews. More calls from Google. Gavin Johnson, founder.",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Limitless | Agentic solutions made easy",
+    title: "Limitless | More Google reviews for local trades",
     description:
-      "Founder-led AI audits, done-for-you agentic solutions, and one-on-one training for small-business owners.",
+      "We text your customers after every job. They leave Google reviews. You show up higher on Google Maps.",
     images: ["/twitter-image.png"],
   },
 };

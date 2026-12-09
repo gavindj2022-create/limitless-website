@@ -6,13 +6,12 @@ import Footer from "@/components/Footer";
 import SocialLinks from "@/components/SocialLinks";
 import Chapter from "@/components/experience/Chapter";
 import DotCloud from "@/components/experience/DotCloud";
-import { AskBellaButton } from "@/components/WorkTiles";
 import { contact } from "@/content/contact";
 import styles from "./consulting.module.css";
 
 export const metadata: Metadata = {
-  title: "Limitless | AI. Made Simple.",
-  description: "Founder-led AI audits, done-for-you agentic solutions, and one-on-one training for small-business owners.",
+  title: "Limitless | More Google reviews for local trades",
+  description: "We text your customers after every job. They leave Google reviews. You show up higher on Google Maps.",
   alternates: { canonical: "/" },
 };
 
@@ -43,47 +42,49 @@ export default function Home() {
           </div>
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
-              <span className={styles.kicker}>Agentic solutions</span>
-              <h1 id="hero-title">AI. Made Simple.</h1>
-              <p>We find the busywork, build agents to handle it, and teach your team to run them.</p>
+              <span className={styles.kicker}>Google Review Agent</span>
+              <h1 id="hero-title">More 5-star reviews. More calls from Google.</h1>
+              <p>We text your customers after every job. They leave Google reviews. You show up higher on Google Maps.</p>
               <div className={styles.actions}>
-                <Link href="/book" className={styles.lightPill}>Book a free audit</Link>
-                <AskBellaButton className={styles.outlinePill}>Ask Bella</AskBellaButton>
+                <Link href="/book" className={styles.lightPill}>Get my free 17-point audit</Link>
+                <Link href="/reviews" className={styles.outlinePill}>See the plans</Link>
               </div>
+              <p>Live now for J.E. Ward, a junk removal company near Peoria.</p>
             </div>
           </div>
           <div className={styles.dotCorner} data-dotcloud-zone><DotCloud /></div>
         </section>
 
-        <section className={styles.choiceSection} aria-labelledby="where-title">
+        <section className={styles.choiceSection} aria-labelledby="how-title">
           <div className={styles.container}>
-            <span className={styles.kicker}>A place to start</span>
-            <h2 id="where-title">Where are you with AI?</h2>
+            <span className={styles.kicker}>How it works</span>
+            <h2 id="how-title">Four steps. No extra work.</h2>
             <div className={styles.choiceList}>
-              <div className={styles.choiceItem}><h3>I don’t know where to start.</h3><Link href="/book" className={styles.pill}>Start with an audit →</Link></div>
-              <div className={styles.choiceItem}><h3>I’m buried in busywork.</h3><Link href="/how-we-help" className={styles.pill}>See how we help →</Link></div>
-              <div className={styles.choiceItem}><h3>I want my team to use it.</h3><Link href="/how-we-help#train" className={styles.pill}>Learn about training →</Link></div>
+              <div className={styles.choiceItem}><h3>Job done</h3></div>
+              <div className={styles.choiceItem}><h3>We text them</h3></div>
+              <div className={styles.choiceItem}><h3>Review goes up</h3></div>
+              <div className={styles.choiceItem}><h3>You rank higher</h3><Link href="/services" className={styles.pill}>See services →</Link></div>
             </div>
           </div>
         </section>
 
         <Chapter film="/media/dawn" poster="/media/dawn-poster-v2.jpg" className="xp-dawn" scrim="center">
           <div className={styles.dawnCopy}>
-            <span className="xp-kicker">7:00 AM · YOUR DESK</span>
-            <h2>Wake up ahead.</h2>
-            <p className="lead">The busywork moved overnight. Now your morning starts with room to think.</p>
+            <span className="xp-kicker">7:00 AM · YOUR PHONE</span>
+            <h2>Wake up to new reviews.</h2>
+            <p className="lead">Your phone fills with 5-stars while you work.</p>
             <div className={styles.actions}>
-              <Link href="/book" className={styles.lightPill}>Book a free audit</Link>
-              <AskBellaButton className={styles.outlinePill}>Ask Bella</AskBellaButton>
+              <Link href="/book" className={styles.lightPill}>Get my free 17-point audit</Link>
+              <Link href="/reviews" className={styles.outlinePill}>See the plans</Link>
             </div>
           </div>
         </Chapter>
 
         <section id="contact" className={`${styles.section} ${styles.contact}`} aria-labelledby="contact-title">
           <div className={`${styles.container} ${styles.contactGrid}`}>
-            <div><span className={styles.kicker}>Contact</span><h2 id="contact-title">Let’s talk.</h2><p>Tell us what takes too much of your time. We’ll help you find a clear first step.</p></div>
+            <div><span className={styles.kicker}>Contact</span><h2 id="contact-title">Let’s talk.</h2><p>Book your free audit. We will show you what to fix first.</p></div>
             <div className={styles.contactDetails}>
-              <div className={styles.actions}><Link href="/book" className={styles.pill}>Book a free audit</Link><AskBellaButton className={styles.textButton}>Ask Bella</AskBellaButton></div>
+              <div className={styles.actions}><Link href="/book" className={styles.pill}>Get my free 17-point audit</Link></div>
               <a href={`mailto:${contact.email}`}>{contact.email}</a>
               <a href={contact.phone.href}>Call us: {contact.phone.display}</a>
               <SocialLinks />
