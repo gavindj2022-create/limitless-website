@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Limitless",
     short_name: "Limitless",
     description:
-      "AI agents that answer your calls, book appointments, and follow up with every lead.",
+      "More Google reviews for local trades. We text every customer after the job.",
     start_url: "/",
     display: "standalone",
     background_color: "#F6F4F1",

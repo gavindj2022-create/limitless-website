@@ -45,3 +45,12 @@ test("share images are code-generated with the review headline and no banned wor
   const layout = readFileSync(join(root, "app/layout.tsx"), "utf8");
   assert.doesNotMatch(layout, /opengraph-image\.png|twitter-image\.png/);
 });
+
+test("web manifest text has no banned words and names the review service", async () => {
+  const { default: manifest } = await import("../app/manifest.ts");
+  const m = manifest();
+  for (const field of ["name", "short_name", "description"]) {
+    for (const re of BANNED_PATTERNS) assert.doesNotMatch(m[field], re, `${field}: ${re}`);
+  }
+  assert.match(m.description, /Google review/i);
+});

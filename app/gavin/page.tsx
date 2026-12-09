@@ -6,7 +6,7 @@ import styles from "./gavin.module.css";
 
 export const metadata: Metadata = {
   title: "Talk with Gavin | Limitless",
-  description: "Book a free 30-minute strategy call with Gavin Johnson, ask for a call back, or send a text.",
+  description: "Book a free 15-minute call with Gavin Johnson, ask for a call back, or send a text.",
   alternates: { canonical: "/gavin" },
 };
 

@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 const STEPS = [
   "Job done.",
   "We text: how was it?",
-  "Happy? They get your link.",
+  "Everyone gets your link.",
   "Unhappy? You hear first.",
-  "Fixed? They get the link.",
+  "You fix it. Link still goes.",
   "Taps tracked. Reminders stop.",
 ];
 
@@ -43,12 +43,12 @@ export default function ReviewsPage() {
           <div className={styles.container}>
             <span className={styles.kicker}>How it works</span>
             <h2 id="steps-title">Six simple steps.</h2>
-            <ol className={styles.choiceList}>
+            <ol className={`${styles.choiceList} ${styles.choiceListThree}`}>
               {STEPS.map((step) => (
                 <li key={step} className={styles.choiceItem}><h3>{step}</h3></li>
               ))}
             </ol>
-            <p>Unhappy? You hear first, so you can fix it. Then they get the link too.</p>
+            <p>Unhappy? You hear first, so you can fix it. The link still goes out.</p>
           </div>
         </section>
 

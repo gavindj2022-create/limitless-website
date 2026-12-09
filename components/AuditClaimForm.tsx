@@ -4,9 +4,8 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import styles from "@/app/consulting.module.css";
 import SmsConsent, { type SmsConsentValue } from "@/components/SmsConsent";
-import { CONTACT } from "@/lib/site-content";
-
-const TRADES = ["Roofing", "HVAC", "Plumbing", "Junk removal", "Other"] as const;
+import { toE164 } from "@/lib/phone";
+import { AUDIT_TRADES, CONTACT } from "@/lib/site-content";
 
 type Field = "name" | "business" | "phone" | "email" | "listing" | "trade";
 type Issues = Partial<Record<Field, string[]>>;
@@ -27,7 +26,7 @@ export default function AuditClaimForm() {
     const local: Issues = {};
     if (!values.name.trim()) local.name = ["Name is required"];
     if (!values.business.trim()) local.business = ["Business name is required"];
-    if (values.phone.replace(/\D/g, "").length < 10) local.phone = ["Enter a 10-digit phone number"];
+    if (!toE164(values.phone)) local.phone = ["Enter a 10-digit phone number"];
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) local.email = ["Enter a valid email address"];
     if (Object.keys(local).length) {
       setIssues(local);
@@ -105,14 +104,14 @@ export default function AuditClaimForm() {
       <div className={styles.formField}>
         <label htmlFor="audit-trade">Your trade</label>
         <select id="audit-trade" name="trade" value={values.trade} onChange={(event) => set("trade", event.target.value)}>
-          {TRADES.map((trade) => <option key={trade}>{trade}</option>)}
+          {AUDIT_TRADES.map((trade) => <option key={trade}>{trade}</option>)}
         </select>
       </div>
       <div className={styles.honeypot} aria-hidden="true">
         <label htmlFor="audit-website">Website</label>
         <input id="audit-website" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={(event) => set("website", event.target.value)} />
       </div>
-      <SmsConsent value={consent} onChange={setConsent} idPrefix="audit-consent" />
+      <SmsConsent value={consent} onChange={setConsent} idPrefix="audit-consent" notNeededFor="your audit" />
       {status === "error" && <p className={styles.formError} role="alert">{error}</p>}
       <button className={styles.pill} type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Get my free 17-point audit"}</button>
       <p className={styles.formNote}>Goes straight to Gavin.</p>

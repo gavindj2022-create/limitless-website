@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import styles from "@/app/gavin/gavin.module.css";
 import SmsConsent, { type SmsConsentValue } from "@/components/SmsConsent";
+import { toE164 } from "@/lib/phone";
 
 const CALENDAR_EMBED =
   "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0j-EATXmBTsJedxjQh9EA4TsMcSuJ7MWYN2Lxy3123xAcsElUCsgGi3Rjals4jjCT-LtlIUXn0?gv=true";
@@ -19,12 +20,12 @@ export default function GavinOptions() {
     <div className={styles.options}>
       <button type="button" className={`${styles.option} ${styles.primary}`} aria-expanded={open === "book"} onClick={() => toggle("book")}>
         <span className={styles.icon} aria-hidden="true">📅</span>
-        <span className={styles.label}><strong>Book a free 30-min call</strong><span className={styles.hint}>Pick a time that works for you</span></span>
+        <span className={styles.label}><strong>Book a free 15-minute call</strong><span className={styles.hint}>Pick a time that works for you</span></span>
         <span className={styles.chev} aria-hidden="true">{open === "book" ? "−" : "+"}</span>
       </button>
       {open === "book" && (
         <div className={styles.panel}>
-          <iframe className={styles.calendar} src={CALENDAR_EMBED} title="Book a free 30-minute strategy call" loading="lazy" />
+          <iframe className={styles.calendar} src={CALENDAR_EMBED} title="Book a free 15-minute call" loading="lazy" />
         </div>
       )}
 
@@ -58,7 +59,7 @@ function CallbackForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!values.name.trim() || values.phone.replace(/\D/g, "").length < 10) {
+    if (!values.name.trim() || !toE164(values.phone)) {
       setStatus("error");
       setError("Add your name and a 10-digit phone number.");
       return;
@@ -107,7 +108,7 @@ function CallbackForm() {
         <label htmlFor="cb-website">Website</label>
         <input id="cb-website" tabIndex={-1} autoComplete="off" value={values.website} onChange={(e) => setValues((v) => ({ ...v, website: e.target.value }))} />
       </div>
-      <SmsConsent value={consent} onChange={setConsent} idPrefix="cb-consent" />
+      <SmsConsent value={consent} onChange={setConsent} idPrefix="cb-consent" notNeededFor="a call back" />
       {status === "error" && <p className={styles.error} role="alert">{error}</p>}
       <button className={styles.submit} type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Call me back"}</button>
     </form>

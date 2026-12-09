@@ -1,4 +1,4 @@
-import { GUARANTEE_LINE, PLANS } from "../lib/site-content.ts";
+import { CONTACT, GUARANTEE_LINE, PLANS } from "../lib/site-content.ts";
 
 export type FaqItem = {
   id: string;
@@ -84,7 +84,7 @@ export const bellaExtraItems: FaqItem[] = [
   {
     id: "human",
     question: "Can I talk to a person?",
-    answer: "Yes. Call (309) 340-2657 or email limitlessgav@gmail.com.",
+    answer: `Yes. Call ${CONTACT.phoneDisplay} or email ${CONTACT.email}.`,
     keywords: ["human", "person", "real person", "talk to someone", "speak to", "contact", "email", "phone", "call you"],
   },
 ];

@@ -88,7 +88,7 @@ export default function TermsPage() {
 
               <h3 id="text-messages">Text messages</h3>
               <p>
-                <strong>Program name:</strong> Limitless updates.
+                <strong>Program name:</strong> {BRAND_NAME} updates.
               </p>
               <p>
                 <strong>What you get:</strong> If you check a text box on one of

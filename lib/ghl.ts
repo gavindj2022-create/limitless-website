@@ -1,6 +1,8 @@
 // Server-only: pushes form leads into the agency GHL account.
 // Never import this from a client component. Secrets come from env vars only.
 
+import { toE164 } from "./phone.ts";
+
 export type GhlLead = {
   name: string;
   email?: string;
@@ -9,6 +11,8 @@ export type GhlLead = {
   tags: string[];
   note: string;
   consent: { service: boolean; marketing: boolean; at: string; page: string; ip: string };
+  /** True only for audit claims. Callback leads get no pipeline opportunity. */
+  opportunity: boolean;
 };
 
 export type GhlResult = { ok: boolean; skipped?: boolean; error?: string };
@@ -23,12 +27,7 @@ const BASE_URL = "https://services.leadconnectorhq.com";
 const API_VERSION = "2021-07-28";
 const DEFAULT_TIMEOUT_MS = 5000;
 
-export function toE164(phone: string): string | null {
-  const digits = phone.replace(/\D/g, "");
-  if (digits.length === 10) return `+1${digits}`;
-  if (digits.length === 11 && digits.startsWith("1")) return `+${digits}`;
-  return null;
-}
+export { toE164 };
 
 export async function syncLeadToGhl(lead: GhlLead, deps: Deps = {}): Promise<GhlResult> {
   try {
@@ -73,28 +72,43 @@ export async function syncLeadToGhl(lead: GhlLead, deps: Deps = {}): Promise<Ghl
       return Promise.race([run, timedOut]);
     };
 
-    const tags = [...lead.tags];
-    if (lead.consent.service) tags.push("sms-service-consent");
-    if (lead.consent.marketing) tags.push("sms-marketing-consent");
-
     const [firstName, ...rest] = lead.name.trim().split(/\s+/);
     const contactBody: Record<string, unknown> = {
       locationId: GHL_LOCATION_ID,
       firstName,
       lastName: rest.join(" "),
       phone,
-      tags: Array.from(new Set(tags)),
       source: "limitless-website",
     };
     if (lead.email) contactBody.email = lead.email;
     if (lead.business) contactBody.companyName = lead.business;
 
+    // No tags on the upsert: for a returning contact it would replace the tags
+    // they already have. Tags are added on their own call below.
     const upsert = await call("/contacts/upsert", contactBody);
     const contact = upsert.contact as { id?: string } | undefined;
     const contactId = contact?.id;
     if (!contactId) return { ok: false, error: "no contact id returned" };
 
-    // Opt-in proof lives in GHL: timestamp, page and IP.
+    if (lead.opportunity && GHL_PIPELINE_ID && GHL_AUDIT_STAGE_ID) {
+      await call("/opportunities/", {
+        pipelineId: GHL_PIPELINE_ID,
+        locationId: GHL_LOCATION_ID,
+        pipelineStageId: GHL_AUDIT_STAGE_ID,
+        contactId,
+        name: lead.business ? `${lead.business} - ${lead.name}` : lead.name,
+        status: "open",
+      });
+    }
+
+    const tags = [...lead.tags];
+    if (lead.consent.service) tags.push("sms-service-consent");
+    if (lead.consent.marketing) tags.push("sms-marketing-consent");
+    // Additive: keeps any tags the contact already has.
+    await call(`/contacts/${contactId}/tags`, { tags: Array.from(new Set(tags)) });
+
+    // Opt-in proof lives in GHL: timestamp, page and IP. A failed note never
+    // undoes the contact, tags or opportunity above.
     const noteBody = [
       lead.note,
       "",
@@ -104,17 +118,10 @@ export async function syncLeadToGhl(lead: GhlLead, deps: Deps = {}): Promise<Ghl
       `Consent page: ${lead.consent.page}`,
       `Consent IP: ${lead.consent.ip}`,
     ].join("\n");
-    await call(`/contacts/${contactId}/notes`, { body: noteBody });
-
-    if (GHL_PIPELINE_ID && GHL_AUDIT_STAGE_ID) {
-      await call("/opportunities/", {
-        pipelineId: GHL_PIPELINE_ID,
-        locationId: GHL_LOCATION_ID,
-        pipelineStageId: GHL_AUDIT_STAGE_ID,
-        contactId,
-        name: lead.business ? `${lead.business} - ${lead.name}` : lead.name,
-        status: "open",
-      });
+    try {
+      await call(`/contacts/${contactId}/notes`, { body: noteBody });
+    } catch (err) {
+      console.error("GHL note failed:", err instanceof Error ? err.message : String(err));
     }
 
     return { ok: true };

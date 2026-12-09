@@ -72,7 +72,7 @@ export default function Home() {
           <div className={styles.dawnCopy}>
             <span className="xp-kicker">7:00 AM · YOUR PHONE</span>
             <h2>Wake up to new reviews.</h2>
-            <p className="lead">Your phone fills with 5-stars while you work.</p>
+            <p className="lead">Review requests go out while you work.</p>
             <div className={styles.actions}>
               <Link href="/book" className={styles.lightPill}>Get my free 17-point audit</Link>
               <Link href="/reviews#plans" className={styles.outlinePill}>See the plans</Link>

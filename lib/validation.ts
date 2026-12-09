@@ -1,12 +1,15 @@
 import { z } from "zod";
+import { toE164 } from "./phone.ts";
+import { AUDIT_TRADES } from "./site-content.ts";
 
+export { AUDIT_TRADES };
+
+// Same rule the GHL sync uses, so no accepted number is dropped there later.
 const phoneField = z
   .string()
   .trim()
   .max(40)
-  .refine((value) => value.replace(/\D/g, "").length >= 10, "Enter a 10-digit phone number");
-
-export const AUDIT_TRADES = ["Roofing", "HVAC", "Plumbing", "Junk removal", "Other"] as const;
+  .refine((value) => toE164(value) !== null, "Enter a 10-digit phone number");
 
 export const auditClaimSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(120),

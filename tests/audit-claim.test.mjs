@@ -27,13 +27,44 @@ test("audit claim requires phone and business", () => {
   assert.equal(auditClaimSchema.safeParse({ ...valid, business: "" }).success, false);
 });
 
-test("capture accepts when GHL fails", async () => {
+test("audit claim phone passes only when GHL can use it", () => {
+  for (const ok of ["(309) 340-2657", "309.340.2657", "+1 309 340 2657"]) {
+    assert.equal(auditClaimSchema.safeParse({ ...valid, phone: ok }).success, true, ok);
+  }
+  for (const bad of ["(309) 340-2657 ext 12", "309-340-2657 x4", "+44 20 7946 0958", "2309 340 2657"]) {
+    const r = auditClaimSchema.safeParse({ ...valid, phone: bad });
+    assert.equal(r.success, false, bad);
+    assert.equal(r.error.issues[0].message, "Enter a 10-digit phone number");
+  }
+});
+
+test("audit form uses the shared trade list", async () => {
+  const { readFileSync } = await import("node:fs");
+  const form = readFileSync(new URL("../components/AuditClaimForm.tsx", import.meta.url), "utf8");
+  assert.match(form, /AUDIT_TRADES/);
+  assert.doesNotMatch(form, /const TRADES = \[/);
+});
+
+test("capture accepts when GHL fails", async (t) => {
+  t.mock.method(console, "error", () => {});
   const r = await captureAuditClaim(
     auditClaimSchema.parse(valid),
     meta,
     { sendEmail: async () => true, sync: async () => ({ ok: false }) },
   );
   assert.deepEqual(r, { accepted: true, ghl: false });
+});
+
+test("a GHL sync error is logged, a skipped sync is not", async (t) => {
+  const logged = t.mock.method(console, "error", () => {});
+  const claim = auditClaimSchema.parse(valid);
+  await captureAuditClaim(claim, meta, { sendEmail: async () => true, sync: async () => ({ ok: false, error: "GHL /contacts/upsert failed: 401" }) });
+  assert.equal(logged.mock.callCount(), 1);
+  assert.match(String(logged.mock.calls[0].arguments), /GHL \/contacts\/upsert failed: 401/);
+
+  await captureAuditClaim(claim, meta, { sendEmail: async () => true, sync: async () => ({ ok: false, skipped: true }) });
+  await captureAuditClaim(claim, meta, { sendEmail: async () => true, sync: async () => ({ ok: true }) });
+  assert.equal(logged.mock.callCount(), 1);
 });
 
 test("capture accepts on GHL alone when email fails", async () => {
@@ -83,4 +114,5 @@ test("consent flags reach GHL as sent", async () => {
   assert.equal(seen.consent.service, true);
   assert.equal(seen.consent.marketing, false);
   assert.ok(seen.tags.includes("audit-claim"));
+  assert.equal(seen.opportunity, true);
 });

@@ -22,13 +22,15 @@ test("callback consent defaults false, passes through, tags callback-request", a
   assert.equal(seen.consent.service, false);
   assert.equal(seen.consent.marketing, false);
   assert.deepEqual(seen.tags, ["callback-request"]);
+  assert.equal(seen.opportunity, false);
   await handleCallback({ ...valid, smsService: true, smsMarketing: true }, meta, deps);
   assert.equal(seen.consent.service, true);
   assert.equal(seen.consent.marketing, true);
   assert.equal(seen.consent.at, meta.at);
 });
 
-test("callback accepted on email or GHL, rejected only when both fail", async () => {
+test("callback accepted on email or GHL, rejected only when both fail", async (t) => {
+  t.mock.method(console, "error", () => {});
   const run = (email, ghl) =>
     handleCallback(valid, meta, {
       sendEmail: async () => { if (email === "throw") throw new Error("x"); return email; },
@@ -41,4 +43,31 @@ test("callback accepted on email or GHL, rejected only when both fail", async ()
 
 test("callback rejects bad phone", async () => {
   assert.equal((await handleCallback({ name: "A", phone: "123" }, meta)).kind, "invalid");
+});
+
+test("each form shows its own 'not needed' consent note", async () => {
+  const { readFileSync } = await import("node:fs");
+  const consent = readFileSync(new URL("../components/SmsConsent.tsx", import.meta.url), "utf8");
+  const audit = readFileSync(new URL("../components/AuditClaimForm.tsx", import.meta.url), "utf8");
+  const gavin = readFileSync(new URL("../components/GavinOptions.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(consent, /Not needed to get your audit/);
+  assert.match(audit, /<SmsConsent[^>]*notNeededFor="your audit"/);
+  assert.match(gavin, /<SmsConsent[^>]*notNeededFor="a call back"/);
+});
+
+test("/gavin says the call is 15 minutes", async () => {
+  const { readFileSync } = await import("node:fs");
+  const page = readFileSync(new URL("../app/gavin/page.tsx", import.meta.url), "utf8");
+  const options = readFileSync(new URL("../components/GavinOptions.tsx", import.meta.url), "utf8");
+  assert.match(page, /description: "Book a free 15-minute call with Gavin Johnson/);
+  for (const src of [page, options]) {
+    assert.doesNotMatch(src, /30-min|30 min|strategy call/i);
+  }
+});
+
+test("callback owner email shows the consent page like the audit email", async () => {
+  const { callbackNotificationEmail } = await import("../lib/email-templates.ts");
+  const html = callbackNotificationEmail({ ...valid, bestTime: "Anytime", smsService: true, smsMarketing: false }, meta);
+  assert.match(html, /Page: \/gavin/);
+  assert.match(html, /Service texts: Yes/);
 });

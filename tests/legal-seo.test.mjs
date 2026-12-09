@@ -44,7 +44,9 @@ test("privacy names no vendors", () => {
 test("terms has a Text messages section", () => {
   const terms = flat("app/terms/page.tsx");
   assert.match(terms, /<h3[^>]*>[^<]*Text messages<\/h3>/);
-  assert.match(terms, /Limitless updates/);
+  // Program name comes from the brand constant, not a hard-coded string.
+  assert.match(terms, /Program name:<\/strong> \{BRAND_NAME\} updates\./);
+  assert.doesNotMatch(terms, /Limitless updates/);
   assert.match(terms, /\bSTOP\b/);
   assert.match(terms, /\bHELP\b/);
   assert.match(terms, /Carriers are not liable for delayed or undelivered messages/);
@@ -115,4 +117,11 @@ test("JSON-LD is a ProfessionalService with offers and no rating", () => {
   assert.doesNotMatch(layout, /\bLLC\b/);
   assert.doesNotMatch(layout, /297|497|1,500|2,500/, "prices are not retyped");
   assert.equal(contact.address.oneLine, CONTACT.address, "schema address matches CONTACT");
+});
+
+test("privacy says the consent record keeps the IP address", () => {
+  const privacy = flat("app/privacy/page.tsx");
+  const choices = privacy.match(/Your text choices\.<\/strong>(.*?)<\/p>/);
+  assert.ok(choices, "text choices paragraph missing");
+  assert.match(choices[1], /IP address/);
 });

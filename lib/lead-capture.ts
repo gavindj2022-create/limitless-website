@@ -75,7 +75,12 @@ async function captureLead(tasks: {
   })();
   const ghlTask = (async () => {
     try {
-      return (await tasks.sync(tasks.ghlLead)).ok === true;
+      const result = await tasks.sync(tasks.ghlLead);
+      if (!result.ok && !result.skipped) {
+        // Error text only. The token never appears in it.
+        console.error("GHL sync failed:", result.error ?? "unknown error");
+      }
+      return result.ok === true;
     } catch {
       return false;
     }
@@ -110,6 +115,7 @@ export function captureAuditClaim(
       tags: ["audit-claim", `trade-${claim.trade.toLowerCase().replace(/\s+/g, "-")}`],
       note: `Free 17-point audit request. Trade: ${claim.trade}. Listing: ${claim.listing || "Not provided"}`,
       consent: { service: claim.smsService, marketing: claim.smsMarketing, at: meta.at, page: claim.page, ip: meta.ip },
+      opportunity: true,
     },
     sheet: {
       source: "Website audit claim",
@@ -136,6 +142,7 @@ async function sendCallbackEmail(request: CallbackRequest, meta: CaptureMeta): P
       `Name: ${request.name}`,
       `Phone: ${request.phone}`,
       `Best time: ${request.bestTime}`,
+      "Page: /gavin",
       `Service texts: ${request.smsService ? "Yes" : "No"}`,
       `Marketing texts: ${request.smsMarketing ? "Yes" : "No"}`,
       `Time: ${meta.at}`,
@@ -161,6 +168,7 @@ export function captureCallback(
       tags: ["callback-request"],
       note: `Call back request. Best time: ${request.bestTime}`,
       consent: { service: request.smsService, marketing: request.smsMarketing, at: meta.at, page: "/gavin", ip: meta.ip },
+      opportunity: false,
     },
   });
 }

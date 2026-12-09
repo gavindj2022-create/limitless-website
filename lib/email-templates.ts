@@ -89,11 +89,12 @@ export function auditClaimAutoreplyEmail(name: string, calendarUrl: string): str
 export function callbackNotificationEmail(
   request: { name: string; phone: string; bestTime: string; smsService: boolean; smsMarketing: boolean },
   meta: { ip: string; at: string },
+  page = "/gavin",
 ): string {
   const inner = `<tr><td style="padding:18px 32px 28px;line-height:1.6;">
     <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:${C.muted};">Call back request</div>
     <h1 style="font-size:24px;margin:10px 0;">${esc(request.name)}</h1>
-    <p>Phone: <a href="tel:${esc(request.phone)}" style="color:${C.ink};">${esc(request.phone)}</a><br />Best time: ${esc(request.bestTime)}</p>
+    <p>Phone: <a href="tel:${esc(request.phone)}" style="color:${C.ink};">${esc(request.phone)}</a><br />Best time: ${esc(request.bestTime)}<br />Page: ${esc(page)}</p>
     <p>Service texts: ${yesNo(request.smsService)}<br />Marketing texts: ${yesNo(request.smsMarketing)}<br />Time: ${esc(meta.at)}<br />IP: ${esc(meta.ip)}</p>
   </td></tr>`;
   return shell(inner, "Call back request");

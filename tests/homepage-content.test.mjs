@@ -75,3 +75,9 @@ test("nav links the review service and a free audit button", () => {
   for (const l of ["Our work", "About", "FAQ"]) assert.match(nav, new RegExp(`label: "${l}"`));
   assert.match(nav, /href="\/book"[^>]*>Free audit</);
 });
+
+test("home makes no result promise in the dawn chapter", () => {
+  const home = read("app/page.tsx");
+  assert.ok(home.includes("Review requests go out while you work."));
+  assert.doesNotMatch(home, /fills with 5-stars/);
+});

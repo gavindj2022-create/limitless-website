@@ -10,10 +10,12 @@ type Props = {
   value: SmsConsentValue;
   onChange: (value: SmsConsentValue) => void;
   idPrefix?: string;
+  /** What the visitor still gets without checking a box, e.g. "your audit". */
+  notNeededFor: string;
 };
 
 // Two separate, unchecked, optional boxes. Neither one is needed to submit the form.
-export default function SmsConsent({ value, onChange, idPrefix = "consent" }: Props) {
+export default function SmsConsent({ value, onChange, idPrefix = "consent", notNeededFor }: Props) {
   return (
     <fieldset className={styles.consent}>
       <legend>Text updates (optional)</legend>
@@ -38,7 +40,7 @@ export default function SmsConsent({ value, onChange, idPrefix = "consent" }: Pr
         <label htmlFor={`${idPrefix}-marketing`}>{SMS_CONSENT.marketing}</label>
       </div>
       <p className={styles.links}>
-        Not needed to get your audit. <Link href="/privacy">Privacy</Link> and <Link href="/terms">Terms</Link>.
+        Not needed to get {notNeededFor}. <Link href="/privacy">Privacy</Link> and <Link href="/terms">Terms</Link>.
       </p>
     </fieldset>
   );

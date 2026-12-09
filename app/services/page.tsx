@@ -29,7 +29,7 @@ export default function ServicesPage() {
             <div className={styles.pageHead}>
               <span className={styles.kicker}>Services</span>
               <h1>More ways to win the job</h1>
-              <p>Add these to your reviews.</p>
+              <p>Add these to your plan.</p>
             </div>
             <div className={styles.plainBlocks}>
               {SERVICES.map((s) => (

@@ -9,9 +9,9 @@ const services = readFileSync(new URL("../app/services/page.tsx", import.meta.ur
 const STEPS = [
   "Job done.",
   "We text: how was it?",
-  "Happy? They get your link.",
+  "Everyone gets your link.",
   "Unhappy? You hear first.",
-  "Fixed? They get the link.",
+  "You fix it. Link still goes.",
   "Taps tracked. Reminders stop.",
 ];
 
@@ -24,7 +24,7 @@ test("/reviews has the H1, the 6 steps in order, and the key lines", () => {
     at = i;
   }
   assert.ok(reviews.includes("Every customer gets your review link."));
-  assert.ok(reviews.includes("Unhappy? You hear first, so you can fix it. Then they get the link too."));
+  assert.ok(reviews.includes("Unhappy? You hear first, so you can fix it. The link still goes out."));
   assert.ok(reviews.includes("More reviews = higher on Google Maps = more calls."));
   assert.match(reviews, /<Plans \/>/);
   assert.match(reviews, /href="\/book"/);
@@ -33,6 +33,16 @@ test("/reviews has the H1, the 6 steps in order, and the key lines", () => {
 
 test("/reviews never says only happy customers get the link", () => {
   assert.doesNotMatch(reviews, /only happy/i);
+  // No step may tie the link to being happy or to a fix.
+  assert.doesNotMatch(reviews, /Happy\? They get/);
+  assert.doesNotMatch(reviews, /Fixed\? They get/);
+  assert.doesNotMatch(reviews, /Then they get the link/);
+});
+
+test("/reviews steps use a 3-column list", () => {
+  assert.match(reviews, /styles\.choiceListThree/);
+  const css = readFileSync(new URL("../app/consulting.module.css", import.meta.url), "utf8");
+  assert.match(css, /\.choiceListThree\{grid-template-columns:repeat\(3,1fr\)\}/);
 });
 
 test("/services has 4 cards with 2-3 short bullets each, plus Plans", () => {
@@ -48,6 +58,8 @@ test("/services has 4 cards with 2-3 short bullets each, plus Plans", () => {
     for (const b of bullets) assert.ok(b.split(/\s+/).length <= 5, `too long: ${b}`);
   }
   assert.match(services, /<Plans \/>/);
+  assert.ok(services.includes("<p>Add these to your plan.</p>"));
+  assert.ok(!services.includes("Add these to your reviews."));
 });
 
 test("both pages export metadata with a canonical and a trades description", () => {

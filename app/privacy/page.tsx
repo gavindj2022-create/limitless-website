@@ -75,8 +75,8 @@ export default function PrivacyPage() {
               <p>
                 <strong>Your text choices.</strong> Our forms have two text
                 boxes. Both start unchecked. We save which boxes you checked, the
-                time, and the page you were on. That is our record of your
-                choice.
+                time, the page you were on, and your IP address. That is our
+                record of your choice.
               </p>
               <p>
                 <strong>Chat box questions.</strong> We keep the questions people

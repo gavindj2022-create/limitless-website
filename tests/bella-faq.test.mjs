@@ -133,3 +133,12 @@ test("/faq lists the seven review questions and trades metadata", () => {
   for (const re of BANNED_PATTERNS) assert.doesNotMatch(page, re);
   assert.doesNotMatch(read("components/FaqAsk.tsx"), /Bella(?!Chat)|mini audit/);
 });
+
+test("faq contact answer uses CONTACT, not hard-coded details", async () => {
+  const { CONTACT } = await import("../lib/site-content.ts");
+  const src = read("content/faq.ts");
+  assert.doesNotMatch(src, /\(309\) 340-2657|limitlessgav@gmail\.com/);
+  const human = bellaExtraItems.find((item) => item.id === "human");
+  assert.ok(human.answer.includes(CONTACT.phoneDisplay));
+  assert.ok(human.answer.includes(CONTACT.email));
+});
