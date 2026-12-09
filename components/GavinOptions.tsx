@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import styles from "@/app/gavin/gavin.module.css";
+import SmsConsent, { type SmsConsentValue } from "@/components/SmsConsent";
 
 const CALENDAR_EMBED =
   "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0j-EATXmBTsJedxjQh9EA4TsMcSuJ7MWYN2Lxy3123xAcsElUCsgGi3Rjals4jjCT-LtlIUXn0?gv=true";
@@ -53,6 +54,7 @@ function CallbackForm() {
   const [values, setValues] = useState({ name: "", phone: "", bestTime: "Anytime", website: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
+  const [consent, setConsent] = useState<SmsConsentValue>({ service: false, marketing: false });
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -67,7 +69,7 @@ function CallbackForm() {
       const response = await fetch("/api/callback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, smsService: consent.service, smsMarketing: consent.marketing }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "That didn't go through. Try again, or text me instead.");
@@ -105,6 +107,7 @@ function CallbackForm() {
         <label htmlFor="cb-website">Website</label>
         <input id="cb-website" tabIndex={-1} autoComplete="off" value={values.website} onChange={(e) => setValues((v) => ({ ...v, website: e.target.value }))} />
       </div>
+      <SmsConsent value={consent} onChange={setConsent} idPrefix="cb-consent" />
       {status === "error" && <p className={styles.error} role="alert">{error}</p>}
       <button className={styles.submit} type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Call me back"}</button>
     </form>

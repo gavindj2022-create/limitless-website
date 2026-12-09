@@ -29,8 +29,8 @@ test("work and book use only the approved replacement banners", () => {
   assert.match(work, /Built for owners like these\./);
   assert.doesNotMatch(work, /owner-audit|owner-salon|owner-contractor/);
   assert.match(book, /book-banner-planning-table-v2\.webp/);
-  assert.match(book, /30-minute call\. Written plan in 3 business days\. No pressure\./);
-  assert.match(book, /ConsultingLeadForm/);
+  assert.match(book, /We check 17 things that bring you calls\./);
+  assert.match(book, /AuditClaimForm/);
 });
 
 test("the locked pages and global Bella mount exist", () => {

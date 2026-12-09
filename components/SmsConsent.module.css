@@ -1,0 +1,7 @@
+.consent{display:grid;gap:12px;margin:0;padding:0;border:0;min-width:0}
+.consent legend{padding:0;margin-bottom:4px;font-size:14px;font-weight:600}
+.row{display:flex;align-items:flex-start;gap:10px}
+.row input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--ink)}
+.row label{font-size:13px;line-height:1.5;color:var(--ink-2)}
+.links{font-size:13px;color:var(--muted)}
+.links a{text-decoration:underline;text-underline-offset:3px}

@@ -3,14 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import ConsultingLeadForm from "@/components/ConsultingLeadForm";
+import AuditClaimForm from "@/components/AuditClaimForm";
+import { CONTACT } from "@/lib/site-content";
 import styles from "@/app/consulting.module.css";
 
-const calendarUrl = "https://calendar.app.google/CaCfThGeGv6bMpXX9";
 
 export const metadata: Metadata = {
-  title: "Book a free AI audit | Limitless",
-  description: "Book a free 30-minute AI audit with Gavin Johnson and receive a written plan in 3 business days.",
+  title: "Get your free 17-point audit | Limitless",
+  description: "We check 17 things that bring you calls. Then we go over it together in 15 minutes.",
   alternates: { canonical: "/book" },
 };
 
@@ -33,14 +33,14 @@ export default function BookPage() {
               />
             </div>
             <div className={`${styles.pageHead} ${styles.pageHeadCentered}`}>
-              <span className={styles.kicker}>Free AI audit</span>
-              <h1>Let&apos;s talk.</h1>
-              <p>30-minute call. Written plan in 3 business days. No pressure.</p>
+              <span className={styles.kicker}>Free audit</span>
+              <h1>Get your free 17-point audit</h1>
+              <p>We check 17 things that bring you calls. Then we go over it together in 15 minutes.</p>
             </div>
-            <ConsultingLeadForm />
+            <AuditClaimForm />
             <p className={styles.calendarLink}>
               Prefer to pick a time?{" "}
-              <a href={calendarUrl} target="_blank" rel="noopener noreferrer">Open the calendar</a>
+              <a href={CONTACT.calendarUrl} target="_blank" rel="noopener noreferrer">Open the calendar</a>
             </p>
             <Link href="/" className={styles.backHome}>Back to home</Link>
           </div>
