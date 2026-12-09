@@ -48,7 +48,7 @@ test("lead route validates before capture", () => {
 
 test("consulting source has no retired price, checkout tier, or build CTA", () => {
   assert.doesNotMatch(read("lib/validation.ts"), /checkoutSchema|starter|growth|autopilot/);
-  assert.match(read("components/StickyMobileCTA.tsx"), /href="\/book"/);
-  assert.doesNotMatch(read("components/StickyMobileCTA.tsx"), /href="\/build"/);
+  assert.doesNotMatch(read("components/Nav.tsx"), /href="\/build"/);
+  assert.doesNotMatch(read("components/Footer.tsx"), /href="\/build"/);
   assert.match(read("app/privacy/page.tsx"), /mailto:\$\{CONTACT\.email\}/);
 });
