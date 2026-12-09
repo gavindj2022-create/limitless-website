@@ -1,9 +1,9 @@
 import { Resend } from "resend";
-import { auditClaimAutoreplyEmail, auditClaimNotificationEmail } from "./email-templates.ts";
-import { syncLeadToGhl } from "./ghl.ts";
-import { logLeadToSheet } from "./sheet-log.ts";
+import { auditClaimAutoreplyEmail, auditClaimNotificationEmail, callbackNotificationEmail } from "./email-templates.ts";
+import { syncLeadToGhl, type GhlLead } from "./ghl.ts";
+import { logLeadToSheet, type SheetLead } from "./sheet-log.ts";
 import { CONTACT } from "./site-content.ts";
-import { auditClaimSchema, type AuditClaim } from "./validation.ts";
+import { auditClaimSchema, callbackSchema, type AuditClaim, type CallbackRequest } from "./validation.ts";
 
 export type CaptureMeta = { ip: string; at: string };
 export type CaptureResult = { accepted: boolean; ghl: boolean };
@@ -57,43 +57,61 @@ async function sendAuditEmails(claim: AuditClaim, meta: CaptureMeta): Promise<bo
   return accepted;
 }
 
-/** Accepted when the owner email OR the GHL sync works. Rejected only when both fail. */
-export async function captureAuditClaim(
-  claim: AuditClaim,
-  meta: CaptureMeta,
-  deps: CaptureDeps = {},
-): Promise<CaptureResult> {
-  const sendEmail = deps.sendEmail ?? sendAuditEmails;
-  const sync = deps.sync ?? syncLeadToGhl;
+type Sync = typeof syncLeadToGhl;
 
+/** Shared rule: accepted when the owner email OR the GHL sync works. Never throws. */
+async function captureLead(tasks: {
+  email: () => Promise<boolean>;
+  ghlLead: GhlLead;
+  sync: Sync;
+  sheet?: SheetLead;
+}): Promise<CaptureResult> {
   const emailTask = (async () => {
     try {
-      return await sendEmail(claim, meta);
+      return await tasks.email();
     } catch {
       return false;
     }
   })();
   const ghlTask = (async () => {
     try {
-      const result = await sync({
-        name: claim.name,
-        email: claim.email,
-        phone: claim.phone,
-        business: claim.business,
-        tags: ["audit-claim", `trade-${claim.trade.toLowerCase().replace(/\s+/g, "-")}`],
-        note: `Free 17-point audit request. Trade: ${claim.trade}. Listing: ${claim.listing || "Not provided"}`,
-        consent: { service: claim.smsService, marketing: claim.smsMarketing, at: meta.at, page: claim.page, ip: meta.ip },
-      });
-      return result.ok === true;
+      return (await tasks.sync(tasks.ghlLead)).ok === true;
     } catch {
       return false;
     }
   })();
   const [emailed, ghl] = await Promise.all([emailTask, ghlTask]);
 
-  if (emailed) {
-    // Best-effort backup row; never changes the outcome.
-    logLeadToSheet({
+  if (emailed && tasks.sheet) {
+    // Backup row. Awaited (3s timeout inside) so a serverless freeze cannot drop it.
+    try {
+      await logLeadToSheet(tasks.sheet);
+    } catch {
+      // Never changes the outcome.
+    }
+  }
+  return { accepted: emailed || ghl, ghl };
+}
+
+export function captureAuditClaim(
+  claim: AuditClaim,
+  meta: CaptureMeta,
+  deps: CaptureDeps = {},
+): Promise<CaptureResult> {
+  const sendEmail = deps.sendEmail ?? sendAuditEmails;
+  return captureLead({
+    email: () => sendEmail(claim, meta),
+    sync: deps.sync ?? syncLeadToGhl,
+    ghlLead: {
+      name: claim.name,
+      email: claim.email,
+      phone: claim.phone,
+      business: claim.business,
+      tags: ["audit-claim", `trade-${claim.trade.toLowerCase().replace(/\s+/g, "-")}`],
+      note: `Free 17-point audit request. Trade: ${claim.trade}. Listing: ${claim.listing || "Not provided"}`,
+      consent: { service: claim.smsService, marketing: claim.smsMarketing, at: meta.at, page: claim.page, ip: meta.ip },
+    },
+    sheet: {
       source: "Website audit claim",
       name: claim.name,
       email: claim.email,
@@ -101,9 +119,50 @@ export async function captureAuditClaim(
       business: claim.business,
       summary: `Trade: ${claim.trade}. Listing: ${claim.listing || "Not provided"}`,
       page: claim.page,
-    }).catch(() => {});
-  }
-  return { accepted: emailed || ghl, ghl };
+    },
+  });
+}
+
+async function sendCallbackEmail(request: CallbackRequest, meta: CaptureMeta): Promise<boolean> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return false;
+  const resend = new Resend(key);
+  const sent = await resend.emails.send({
+    from: process.env.EMAIL_FROM || "Limitless <onboarding@resend.dev>",
+    to: process.env.LEAD_NOTIFY_EMAIL || CONTACT.email,
+    subject: `Call back: ${request.name} (${request.bestTime})`,
+    text: [
+      "Call back request from /gavin",
+      `Name: ${request.name}`,
+      `Phone: ${request.phone}`,
+      `Best time: ${request.bestTime}`,
+      `Service texts: ${request.smsService ? "Yes" : "No"}`,
+      `Marketing texts: ${request.smsMarketing ? "Yes" : "No"}`,
+      `Time: ${meta.at}`,
+      `IP: ${meta.ip}`,
+    ].join("\n"),
+    html: callbackNotificationEmail(request, meta),
+  });
+  return !sent.error;
+}
+
+export function captureCallback(
+  request: CallbackRequest,
+  meta: CaptureMeta,
+  deps: { sendEmail?: (request: CallbackRequest, meta: CaptureMeta) => Promise<boolean>; sync?: Sync } = {},
+): Promise<CaptureResult> {
+  const sendEmail = deps.sendEmail ?? sendCallbackEmail;
+  return captureLead({
+    email: () => sendEmail(request, meta),
+    sync: deps.sync ?? syncLeadToGhl,
+    ghlLead: {
+      name: request.name,
+      phone: request.phone,
+      tags: ["callback-request"],
+      note: `Call back request. Best time: ${request.bestTime}`,
+      consent: { service: request.smsService, marketing: request.smsMarketing, at: meta.at, page: "/gavin", ip: meta.ip },
+    },
+  });
 }
 
 export type AuditClaimOutcome =
@@ -122,5 +181,23 @@ export async function handleAuditClaim(
   if (!parsed.success) return { kind: "invalid", issues: parsed.error.flatten().fieldErrors };
   if (parsed.data.website) return { kind: "discarded" };
   const result = await captureAuditClaim(parsed.data, meta, deps);
+  return result.accepted ? { kind: "ok", ghl: result.ghl } : { kind: "rejected" };
+}
+
+export type CallbackOutcome =
+  | { kind: "invalid" }
+  | { kind: "discarded" }
+  | { kind: "rejected" }
+  | { kind: "ok"; ghl: boolean };
+
+export async function handleCallback(
+  body: unknown,
+  meta: CaptureMeta,
+  deps: Parameters<typeof captureCallback>[2] = {},
+): Promise<CallbackOutcome> {
+  const parsed = callbackSchema.safeParse(body);
+  if (!parsed.success) return { kind: "invalid" };
+  if (parsed.data.website) return { kind: "discarded" };
+  const result = await captureCallback(parsed.data, meta, deps);
   return result.accepted ? { kind: "ok", ghl: result.ghl } : { kind: "rejected" };
 }
