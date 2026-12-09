@@ -11,7 +11,8 @@ const read = (path) => readFileSync(join(root, path), "utf8");
 
 const cases = {
   "How much does it cost?": "cost",
-  "Is the audit free?": "cost",
+  "Is the audit free?": "audit",
+  "How do I get my free audit?": "audit",
   "What do you do?": "services",
   "Do reviews help me get calls?": "reviews",
   "What if a customer is unhappy?": "unhappy",
@@ -26,6 +27,22 @@ test("the Questions bubble answers common questions from the right entry", () =>
   for (const [question, id] of Object.entries(cases)) {
     assert.equal(matchBellaQuestion(question).matchId, id, question);
   }
+});
+
+test("free audit questions say the audit is free and the cost answer leads with it", () => {
+  for (const q of ["Is the audit free?", "How do I get my free audit?"]) {
+    const reply = matchBellaQuestion(q).reply;
+    assert.match(reply, /audit is free/i, q);
+    assert.doesNotMatch(reply, /Bronze|Silver|Gold/, q);
+  }
+  assert.match(matchBellaQuestion("How much does it cost?").reply, /^The audit is free\./);
+  assert.notEqual(matchBellaQuestion("Where do you live?").matchId, "setup");
+});
+
+test("/about stats render real numbers in the server HTML", () => {
+  const src = read("app/about/page.tsx");
+  assert.match(src, /CountUpValue end=\{62\}/);
+  assert.match(read("components/CountUpValue.tsx"), /\{prefix\}\{end\.toLocaleString\(\)\}\{suffix\}<\/strong>/);
 });
 
 test("free time and prompt injection do not match", () => {

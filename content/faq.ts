@@ -32,7 +32,7 @@ export const faqItems: FaqItem[] = [
   {
     id: "cost",
     question: "How much does it cost?",
-    answer: `${planList}. ${GUARANTEE_LINE}`,
+    answer: `The audit is free. Plans: ${planList}. ${GUARANTEE_LINE}`,
     keywords: ["cost", "price", "pricing", "charge", "fee", "expensive", "plans", "plan"],
   },
   {
@@ -45,7 +45,7 @@ export const faqItems: FaqItem[] = [
     id: "setup",
     question: "How fast is setup?",
     answer: "Live in about a week. Phone carriers approve texting first.",
-    keywords: ["setup", "set up", "how fast", "how long", "how quickly", "timeline", "go live", "live"],
+    keywords: ["setup", "set up", "how fast", "how long", "how quickly", "timeline", "go live"],
   },
   {
     id: "technical",

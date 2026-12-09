@@ -1,9 +1,11 @@
 import { bellaExtraItems, faqItems } from "../content/faq.ts";
-import { CONTACT } from "./site-content.ts";
+import { CONTACT, PLANS } from "./site-content.ts";
 
 // Internal file name only. Nothing here is shown to visitors except the canned replies below.
 export const GREETING_ANSWER = "Hi! Ask me what we do, what it costs, or how setup works.";
 export const NO_MATCH_ANSWER = `I'm not sure on that one. Ask Gavin: call ${CONTACT.phoneDisplay} or get your free audit.`;
+
+export const AUDIT_FREE_ANSWER = `Yes, the audit is free. Get it on the Book page. Plans start at ${PLANS[0].price}/mo.`;
 
 export type BellaChip = { label: string; action: "ask" | "book" | "call"; value?: string };
 export type BellaReply = { reply: string; matchId: string | null; chips: BellaChip[] };
@@ -26,7 +28,8 @@ const askChips: BellaChip[] = [
   { label: "Get my free audit", action: "book" },
 ];
 
-const PRICE = /\b(?:how much|price|prices|pricing|cost|costs|fee|fees|charge|charges|expensive|cheap|afford|budget|rates?)\b|\b(?:monthly|per month) (?:fee|cost|price|charge)\b|\bis (?:it|the audit|the call|this) free\b|\bfree (?:audit|consultation|call)\b/;
+const PRICE = /\b(?:how much|price|prices|pricing|cost|costs|fee|fees|charge|charges|expensive|cheap|afford|budget|rates?)\b|\b(?:monthly|per month) (?:fee|cost|price|charge)\b/;
+const AUDIT_FREE = /\bis (?:it|the audit|the call|this) free\b|\bfree (?:audit|consultation|call)\b/;
 const GREETING = /^(?:hi|hey|hello|yo|hiya|good (?:morning|afternoon|evening)|sup|whats up)(?: there)?$/;
 const items = [...faqItems, ...bellaExtraItems];
 const costItem = faqItems.find((item) => item.id === "cost");
@@ -36,6 +39,7 @@ export function matchBellaQuestion(message: string): BellaReply {
   const padded = ` ${normalized} `;
   if (!normalized) return { reply: GREETING_ANSWER, matchId: "greeting", chips: askChips };
   if (GREETING.test(normalized)) return { reply: GREETING_ANSWER, matchId: "greeting", chips: askChips };
+  if (AUDIT_FREE.test(normalized) && !PRICE.test(normalized)) return { reply: AUDIT_FREE_ANSWER, matchId: "audit", chips: related };
   if (costItem && PRICE.test(normalized)) return { reply: costItem.answer, matchId: "cost", chips: related };
 
   let best: { id: string; answer: string; score: number } | null = null;
