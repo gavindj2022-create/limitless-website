@@ -1,6 +1,12 @@
-import type { ConsultingLead } from "./validation";
-
-type SheetLead = Pick<ConsultingLead, "source" | "name" | "email" | "phone" | "company" | "message" | "page">;
+export type SheetLead = {
+  source: string;
+  name: string;
+  email?: string;
+  phone?: string;
+  business?: string;
+  summary: string;
+  page: string;
+};
 
 async function postToSheet(payload: Record<string, string>): Promise<boolean> {
   const url = process.env.LEADS_SHEET_URL;
@@ -27,12 +33,12 @@ async function postToSheet(payload: Record<string, string>): Promise<boolean> {
 export function logLeadToSheet(lead: SheetLead): Promise<boolean> {
   return postToSheet({
     kind: "lead",
-    source: lead.source === "bella" ? "Bella mini audit" : "Website booking form",
+    source: lead.source,
     name: lead.name,
-    email: lead.email,
+    email: lead.email ?? "",
     phone: lead.phone ?? "",
-    business: lead.company ?? "",
-    summary: lead.message,
+    business: lead.business ?? "",
+    summary: lead.summary,
     page: lead.page,
   });
 }

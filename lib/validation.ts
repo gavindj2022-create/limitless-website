@@ -1,17 +1,27 @@
 import { z } from "zod";
 
-export const consultingLeadSchema = z.object({
-  source: z.enum(["book", "bella"]),
+const phoneField = z
+  .string()
+  .trim()
+  .max(40)
+  .refine((value) => value.replace(/\D/g, "").length >= 10, "Enter a 10-digit phone number");
+
+export const AUDIT_TRADES = ["Roofing", "HVAC", "Plumbing", "Junk removal", "Other"] as const;
+
+export const auditClaimSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(120),
+  business: z.string().trim().min(1, "Business name is required").max(160),
+  phone: phoneField,
   email: z.email("Enter a valid email address").max(160),
-  phone: z.string().trim().max(40).optional().default(""),
-  company: z.string().trim().max(160).optional().default(""),
-  message: z.string().trim().min(1, "Tell us what you need help with").max(2000),
+  listing: z.string().trim().max(500).optional(),
+  trade: z.enum(AUDIT_TRADES),
+  smsService: z.boolean().optional().default(false),
+  smsMarketing: z.boolean().optional().default(false),
   page: z.string().trim().max(160).regex(/^\/(?!\/)/).optional().default("/book"),
   website: z.string().max(500).optional().default(""),
 });
 
-export type ConsultingLead = z.infer<typeof consultingLeadSchema>;
+export type AuditClaim = z.infer<typeof auditClaimSchema>;
 
 const bellaAnswer = z.string().trim().max(500);
 export const bellaRequestSchema = z.discriminatedUnion("action", [
@@ -72,8 +82,10 @@ export function validateRequest<T>(
 
 export const callbackSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(120),
-  phone: z.string().trim().max(40).refine((value) => value.replace(/\D/g, "").length >= 10, "Enter a 10-digit phone number"),
+  phone: phoneField,
   bestTime: z.enum(["Anytime", "Morning", "Afternoon", "Evening"]).optional().default("Anytime"),
+  smsService: z.boolean().optional().default(false),
+  smsMarketing: z.boolean().optional().default(false),
   website: z.string().max(500).optional().default(""),
 });
 

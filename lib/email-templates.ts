@@ -1,4 +1,4 @@
-// Branded email templates for the consulting lead flow. Email-safe markup,
+// Branded email templates for the audit claim and callback flow. Email-safe markup,
 // inline styles, and no React or Next.js imports.
 
 const C = {
@@ -42,7 +42,7 @@ function shell(innerHtml: string, preheader = ""): string {
           </td></tr>
           ${innerHtml}
           <tr><td style="padding:22px 32px;border-top:1px solid ${C.border};">
-            <div style="font-size:13px;color:${C.muted};line-height:1.5;"><strong style="color:${C.ink2};">Limitless</strong>, practical AI automation for local businesses.<br />Reply to this email and a real person will get back to you.</div>
+            <div style="font-size:13px;color:${C.muted};line-height:1.5;"><strong style="color:${C.ink2};">Limitless</strong>, Google reviews for local trades.<br />Reply to this email and a real person will get back to you.</div>
           </td></tr>
         </table>
         <div style="font-size:11px;color:${C.muted};padding:14px 0;">© ${new Date().getFullYear()} Limitless. All rights reserved.</div>
@@ -52,30 +52,49 @@ function shell(innerHtml: string, preheader = ""): string {
 </html>`;
 }
 
-export function consultingLeadNotificationEmail(lead: {
-  source: "book" | "bella";
-  name: string;
-  email: string;
-  phone: string;
-  company: string;
-  message: string;
-  page: string;
-}): string {
+const yesNo = (value: boolean) => (value ? "Yes" : "No");
+
+export function auditClaimNotificationEmail(
+  claim: {
+    name: string;
+    business: string;
+    phone: string;
+    email: string;
+    listing?: string;
+    trade: string;
+    smsService: boolean;
+    smsMarketing: boolean;
+    page: string;
+  },
+  meta: { ip: string; at: string },
+): string {
   const inner = `<tr><td style="padding:18px 32px 28px;line-height:1.6;">
-    <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:${C.muted};">New ${lead.source === "bella" ? "Bella mini audit" : "website audit"} lead</div>
-    <h1 style="font-size:24px;margin:10px 0;">${esc(lead.name)}</h1>
-    <p>Email: ${esc(lead.email)}<br />Phone: ${esc(lead.phone || "Not provided")}<br />Business: ${esc(lead.company || "Not provided")}<br />Page: ${esc(lead.page)}</p>
-    <p style="white-space:pre-wrap;">${esc(lead.message)}</p>
+    <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:${C.muted};">New free 17-point audit request</div>
+    <h1 style="font-size:24px;margin:10px 0;">${esc(claim.name)}</h1>
+    <p>Business: ${esc(claim.business)}<br />Trade: ${esc(claim.trade)}<br />Email: ${esc(claim.email)}<br />Phone: ${esc(claim.phone)}<br />Listing: ${esc(claim.listing || "Not provided")}<br />Page: ${esc(claim.page)}</p>
+    <p>Service texts: ${yesNo(claim.smsService)}<br />Marketing texts: ${yesNo(claim.smsMarketing)}<br />Time: ${esc(meta.at)}<br />IP: ${esc(meta.ip)}</p>
   </td></tr>`;
-  return shell(inner, `New ${lead.source === "bella" ? "Bella" : "website"} lead`);
+  return shell(inner, "New free 17-point audit request");
 }
 
-export function consultingLeadAutoreplyEmail(name: string): string {
-  const calendarUrl = "https://calendar.app.google/CaCfThGeGv6bMpXX9";
+export function auditClaimAutoreplyEmail(name: string, calendarUrl: string): string {
   const inner = `<tr><td style="padding:18px 32px 28px;line-height:1.6;">
     <h1 style="font-size:24px;margin:10px 0;">Got it, ${esc(name)}.</h1>
-    <p>Gavin will reach out to set up your free 30-minute call. After the call, you will get a written plan in 3 business days.</p>
-    <p>If you prefer, <a href="${calendarUrl}" style="color:${C.ink};">pick a time on the calendar</a>.</p>
+    <p>Gavin will check your business on 17 points, then call you to go over it.</p>
+    <p><a href="${esc(calendarUrl)}" style="color:${C.ink};">Pick a time</a>: ${esc(calendarUrl)}</p>
   </td></tr>`;
-  return shell(inner, "We got your request. Here is what happens next.");
+  return shell(inner, "We got your request.");
+}
+
+export function callbackNotificationEmail(
+  request: { name: string; phone: string; bestTime: string; smsService: boolean; smsMarketing: boolean },
+  meta: { ip: string; at: string },
+): string {
+  const inner = `<tr><td style="padding:18px 32px 28px;line-height:1.6;">
+    <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:${C.muted};">Call back request</div>
+    <h1 style="font-size:24px;margin:10px 0;">${esc(request.name)}</h1>
+    <p>Phone: <a href="tel:${esc(request.phone)}" style="color:${C.ink};">${esc(request.phone)}</a><br />Best time: ${esc(request.bestTime)}</p>
+    <p>Service texts: ${yesNo(request.smsService)}<br />Marketing texts: ${yesNo(request.smsMarketing)}<br />Time: ${esc(meta.at)}<br />IP: ${esc(meta.ip)}</p>
+  </td></tr>`;
+  return shell(inner, "Call back request");
 }

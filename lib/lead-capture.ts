@@ -1,37 +1,126 @@
 import { Resend } from "resend";
-import type { ConsultingLead } from "./validation";
-import { consultingLeadAutoreplyEmail, consultingLeadNotificationEmail } from "./email-templates";
-import { deliverConsultingLead, type LeadCaptureResult } from "./lead-delivery";
-import { logLeadToSheet } from "./sheet-log";
+import { auditClaimAutoreplyEmail, auditClaimNotificationEmail } from "./email-templates.ts";
+import { syncLeadToGhl } from "./ghl.ts";
+import { logLeadToSheet } from "./sheet-log.ts";
+import { CONTACT } from "./site-content.ts";
+import { auditClaimSchema, type AuditClaim } from "./validation.ts";
 
-export async function captureConsultingLead(lead: ConsultingLead): Promise<LeadCaptureResult> {
+export type CaptureMeta = { ip: string; at: string };
+export type CaptureResult = { accepted: boolean; ghl: boolean };
+export type CaptureDeps = {
+  sendEmail?: (claim: AuditClaim, meta: CaptureMeta) => Promise<boolean>;
+  sync?: typeof syncLeadToGhl;
+};
+
+async function sendAuditEmails(claim: AuditClaim, meta: CaptureMeta): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
-  if (!key) return { accepted: false, sheetLogged: false };
+  if (!key) return false;
   const from = process.env.EMAIL_FROM || "Limitless <onboarding@resend.dev>";
-  const owner = process.env.LEAD_NOTIFY_EMAIL || "limitlessgav@gmail.com";
+  const owner = process.env.LEAD_NOTIFY_EMAIL || CONTACT.email;
   const resend = new Resend(key);
-  return deliverConsultingLead({
-    sendOwnerAlert: async () => {
-      const response = await resend.emails.send({
-        from,
-        to: owner,
-        // Hitting Reply on the alert goes straight to the lead.
-        replyTo: lead.email,
-        subject: `New ${lead.source === "bella" ? "Bella mini audit" : "free AI audit"} request`,
-        html: consultingLeadNotificationEmail(lead),
-        text: `New ${lead.source} lead\nName: ${lead.name}\nEmail: ${lead.email}\nPhone: ${lead.phone || "Not provided"}\nBusiness: ${lead.company || "Not provided"}\nPage: ${lead.page}\n\n${lead.message}`,
-      });
-      return !response.error && Boolean(response.data?.id);
-    },
-    logSheet: () => logLeadToSheet(lead),
-    sendAutoreply: process.env.LEAD_AUTOREPLY === "on" ? async () => {
+  const response = await resend.emails.send({
+    from,
+    to: owner,
+    // Hitting Reply on the alert goes straight to the lead.
+    replyTo: claim.email,
+    subject: "New free 17-point audit request",
+    html: auditClaimNotificationEmail(claim, meta),
+    text: [
+      "New free 17-point audit request",
+      `Name: ${claim.name}`,
+      `Business: ${claim.business}`,
+      `Trade: ${claim.trade}`,
+      `Email: ${claim.email}`,
+      `Phone: ${claim.phone}`,
+      `Listing: ${claim.listing || "Not provided"}`,
+      `Page: ${claim.page}`,
+      `Service texts: ${claim.smsService ? "Yes" : "No"}`,
+      `Marketing texts: ${claim.smsMarketing ? "Yes" : "No"}`,
+      `Time: ${meta.at}`,
+      `IP: ${meta.ip}`,
+    ].join("\n"),
+  });
+  const accepted = !response.error && Boolean(response.data?.id);
+  if (accepted && process.env.LEAD_AUTOREPLY === "on") {
+    try {
       await resend.emails.send({
         from,
-        to: lead.email,
-        subject: "We got your free AI audit request",
-        html: consultingLeadAutoreplyEmail(lead.name),
-        text: `Got it, ${lead.name}. Gavin will reach out to set up your free 30-minute call. After the call, you will get a written plan in 3 business days. You can also pick a time: https://calendar.app.google/CaCfThGeGv6bMpXX9`,
+        to: claim.email,
+        subject: "We got your request",
+        html: auditClaimAutoreplyEmail(claim.name, CONTACT.calendarUrl),
+        text: `Got it, ${claim.name}. Gavin will check your business on 17 points, then call you to go over it. Pick a time: ${CONTACT.calendarUrl}`,
       });
-    } : undefined,
-  });
+    } catch {
+      // Visitor email is best-effort; the owner alert already went out.
+    }
+  }
+  return accepted;
+}
+
+/** Accepted when the owner email OR the GHL sync works. Rejected only when both fail. */
+export async function captureAuditClaim(
+  claim: AuditClaim,
+  meta: CaptureMeta,
+  deps: CaptureDeps = {},
+): Promise<CaptureResult> {
+  const sendEmail = deps.sendEmail ?? sendAuditEmails;
+  const sync = deps.sync ?? syncLeadToGhl;
+
+  const emailTask = (async () => {
+    try {
+      return await sendEmail(claim, meta);
+    } catch {
+      return false;
+    }
+  })();
+  const ghlTask = (async () => {
+    try {
+      const result = await sync({
+        name: claim.name,
+        email: claim.email,
+        phone: claim.phone,
+        business: claim.business,
+        tags: ["audit-claim", `trade-${claim.trade.toLowerCase().replace(/\s+/g, "-")}`],
+        note: `Free 17-point audit request. Trade: ${claim.trade}. Listing: ${claim.listing || "Not provided"}`,
+        consent: { service: claim.smsService, marketing: claim.smsMarketing, at: meta.at, page: claim.page, ip: meta.ip },
+      });
+      return result.ok === true;
+    } catch {
+      return false;
+    }
+  })();
+  const [emailed, ghl] = await Promise.all([emailTask, ghlTask]);
+
+  if (emailed) {
+    // Best-effort backup row; never changes the outcome.
+    logLeadToSheet({
+      source: "Website audit claim",
+      name: claim.name,
+      email: claim.email,
+      phone: claim.phone,
+      business: claim.business,
+      summary: `Trade: ${claim.trade}. Listing: ${claim.listing || "Not provided"}`,
+      page: claim.page,
+    }).catch(() => {});
+  }
+  return { accepted: emailed || ghl, ghl };
+}
+
+export type AuditClaimOutcome =
+  | { kind: "invalid"; issues: Record<string, string[] | undefined> }
+  | { kind: "discarded" }
+  | { kind: "rejected" }
+  | { kind: "ok"; ghl: boolean };
+
+/** Parse, drop bot posts (honeypot) before any send or sync, then capture. */
+export async function handleAuditClaim(
+  body: unknown,
+  meta: CaptureMeta,
+  deps: CaptureDeps = {},
+): Promise<AuditClaimOutcome> {
+  const parsed = auditClaimSchema.safeParse(body);
+  if (!parsed.success) return { kind: "invalid", issues: parsed.error.flatten().fieldErrors };
+  if (parsed.data.website) return { kind: "discarded" };
+  const result = await captureAuditClaim(parsed.data, meta, deps);
+  return result.accepted ? { kind: "ok", ghl: result.ghl } : { kind: "rejected" };
 }

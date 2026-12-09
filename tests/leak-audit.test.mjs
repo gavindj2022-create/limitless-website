@@ -80,7 +80,8 @@ test("guardrail prompt forbids price and booking claims", () => {
 
 test("lead route validates before capture", () => {
   const route = read("app/api/audit-lead/route.ts");
-  assert.ok(route.indexOf("consultingLeadSchema.safeParse") < route.indexOf("const result = await captureConsultingLead"));
+  assert.match(route, /handleAuditClaim/);
+  assert.match(read("lib/lead-capture.ts"), /auditClaimSchema\.safeParse/);
   assert.match(route, /body\.status === 413/);
 });
 

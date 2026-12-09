@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { callbackNotificationEmail } from "@/lib/email-templates";
+import { syncLeadToGhl } from "@/lib/ghl";
 import { rateLimit, rateLimitConfigs } from "@/lib/rate-limit";
 import { getClientIp, isSameOrigin, readLimitedJson } from "@/lib/request-guards";
+import { CONTACT } from "@/lib/site-content";
 import { callbackSchema } from "@/lib/validation";
 
 const response = (body: Record<string, unknown>, status = 200) =>
   NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
-
-const escape = (value: string) =>
-  value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] as string);
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return response({ error: "Request not allowed." }, 403);
@@ -27,17 +27,43 @@ export async function POST(request: Request) {
   const allowed = rateLimit.check(`callback:${ip}`, rateLimitConfigs.contact);
   if (!allowed.success) return response({ error: "Too many requests. Try again later." }, 429);
 
-  const key = process.env.RESEND_API_KEY;
-  if (!key) return response({ error: "That didn't go through. Please text me instead." }, 503);
+  const meta = { ip, at: new Date().toISOString() };
 
-  const resend = new Resend(key);
-  const sent = await resend.emails.send({
-    from: process.env.EMAIL_FROM || "Limitless <onboarding@resend.dev>",
-    to: process.env.LEAD_NOTIFY_EMAIL || "limitlessgav@gmail.com",
-    subject: `Call back: ${lead.name} (${lead.bestTime})`,
-    text: `Call back request from /gavin\nName: ${lead.name}\nPhone: ${lead.phone}\nBest time: ${lead.bestTime}`,
-    html: `<p><strong>Call back request</strong> from golimitlessagi.com/gavin</p><p>Name: ${escape(lead.name)}<br>Phone: <a href="tel:${escape(lead.phone)}">${escape(lead.phone)}</a><br>Best time: ${escape(lead.bestTime)}</p>`,
-  });
-  if (sent.error) return response({ error: "That didn't go through. Please text me instead." }, 503);
+  const emailTask = (async () => {
+    try {
+      const key = process.env.RESEND_API_KEY;
+      if (!key) return false;
+      const resend = new Resend(key);
+      const sent = await resend.emails.send({
+        from: process.env.EMAIL_FROM || "Limitless <onboarding@resend.dev>",
+        to: process.env.LEAD_NOTIFY_EMAIL || CONTACT.email,
+        subject: `Call back: ${lead.name} (${lead.bestTime})`,
+        text: [
+          "Call back request from /gavin",
+          `Name: ${lead.name}`,
+          `Phone: ${lead.phone}`,
+          `Best time: ${lead.bestTime}`,
+          `Service texts: ${lead.smsService ? "Yes" : "No"}`,
+          `Marketing texts: ${lead.smsMarketing ? "Yes" : "No"}`,
+          `Time: ${meta.at}`,
+          `IP: ${meta.ip}`,
+        ].join("\n"),
+        html: callbackNotificationEmail(lead, meta),
+      });
+      return !sent.error;
+    } catch {
+      return false;
+    }
+  })();
+  const ghlTask = syncLeadToGhl({
+    name: lead.name,
+    phone: lead.phone,
+    tags: ["callback-request"],
+    note: `Call back request. Best time: ${lead.bestTime}`,
+    consent: { service: lead.smsService, marketing: lead.smsMarketing, at: meta.at, page: "/gavin", ip },
+  }).then((r) => r.ok, () => false);
+
+  const [emailed, ghl] = await Promise.all([emailTask, ghlTask]);
+  if (!emailed && !ghl) return response({ error: "That didn't go through. Please text me instead." }, 503);
   return response({ ok: true });
 }
