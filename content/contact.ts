@@ -20,5 +20,7 @@ export const contact = {
     postalCode: "61548",
     country: "US",
     oneLine: "271 E Old Hickory St, Metamora, IL 61548",
+    /** What the footer shows: city only (Gav 12-10, no street on every page). */
+    cityLine: "Metamora, IL",
   },
 } as const;

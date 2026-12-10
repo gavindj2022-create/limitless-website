@@ -13,7 +13,7 @@ const SECTIONS = [
   ["who-we-are", "1. Who we are"],
   ["information-we-collect", "2. Information we collect"],
   ["text-messages", "3. Text messages"],
-  ["client-customers", "4. Texts we send for businesses we work with"],
+  ["client-customers", "4. Texts and calls for businesses we work with"],
   ["how-we-use", "5. How we use information"],
   ["sharing", "6. How we share information"],
   ["service-providers", "7. Service providers we use"],
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
             <div className="section-head">
               <span className="eyebrow">Legal</span>
               <h1>Privacy Policy</h1>
-              <p className="lead">Last updated: December 9, 2026</p>
+              <p className="lead">Last updated: December 10, 2026</p>
             </div>
 
             <div className="legal-body">
@@ -124,7 +124,7 @@ export default function PrivacyPage() {
               </p>
 
               <h3 id="client-customers">
-                4. Texts we send for businesses we work with
+                4. Texts and calls for businesses we work with
               </h3>
               <p>
                 When a business hires us, we text that business&apos;s customers
@@ -142,6 +142,21 @@ export default function PrivacyPage() {
                 We never sell them, and we never use them for our own marketing.
                 That customer information belongs to the business, not to us.
                 The business can ask us to send it back or delete it at any time.
+              </p>
+              <p>
+                <strong>Phone calls answered by Bella.</strong> On our Gold plan,
+                Bella answers a business&apos;s phone when no one can pick up.
+                She is a computer voice, not a person, and she says so. She takes
+                the caller&apos;s name, number and what they need, then sends it
+                to the business.
+              </p>
+              <p>
+                Calls Bella answers may be recorded and turned into text. We tell
+                callers this at the start of the call. Recordings, call notes and
+                caller details are kept in the same customer database we use for
+                texts. Only the business and our team can see them. We never sell
+                them or use them for our own marketing. A caller can ask the
+                business, or us using section 14, to delete their recording.
               </p>
 
               <h3 id="how-we-use">5. How we use information</h3>
@@ -179,9 +194,9 @@ export default function PrivacyPage() {
                 <strong>Our email provider</strong>: sends form alerts to us and
                 replies to you.
                 <br />
-                <strong>Our customer database and texting provider</strong>:
-                stores contact details and your text choices, and sends and
-                receives our texts.
+                <strong>Our customer database, texting and phone provider</strong>:
+                stores contact details and your text choices, sends and receives
+                our texts, and answers and records calls for Gold plan clients.
                 <br />
                 <strong>Our spreadsheet provider</strong>: holds a private list
                 of form requests and chat box questions.

@@ -4,9 +4,10 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import WorkTiles from "@/components/WorkTiles";
+import Plans from "@/components/Plans";
 import styles from "@/app/consulting.module.css";
 
-export const metadata: Metadata = { title: "Our work | Google reviews for local trades | Limitless", description: "See the Google review texts and website we run for J.E. Ward, a junk removal company near Peoria.", alternates: { canonical: "/work" } };
+export const metadata: Metadata = { title: "What we do | Google reviews, missed calls and phones for trades | Limitless", description: "Google review texts, missed-call texts, phone answering, one inbox and websites for local trades. See how each one works.", alternates: { canonical: "/work" } };
 
 export default function WorkPage() {
   return <>
@@ -26,6 +27,7 @@ export default function WorkPage() {
         </div>
         <WorkTiles />
       </div></section>
+      <Plans />
       <section className={`${styles.section} ${styles.endCta}`}><div className={styles.container}><h2>Want more Google reviews for your business?</h2><div className={styles.actions}><Link href="/book" className={styles.pill}>Book a free audit</Link></div><Link href="/" className={styles.backHome}>Back to home</Link></div></section>
     </main><Footer />
   </>;

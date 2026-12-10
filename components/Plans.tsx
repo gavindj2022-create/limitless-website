@@ -13,7 +13,7 @@ export default function Plans() {
           {PLANS.map((plan) => (
             <li
               key={plan.id}
-              className={`${s.card} ${plan.popular ? s.popular : ""}`}
+              className={`${s.card} ${s[plan.id]} ${plan.popular ? s.popular : ""}`}
             >
               {plan.popular ? <span className={s.badge}>Most popular</span> : null}
               <h3 className={s.name}>{plan.name}</h3>

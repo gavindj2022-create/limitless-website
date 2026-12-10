@@ -1949,6 +1949,7 @@ p { color: var(--ink-2); }
 .xp-chapter {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   overflow: clip;
@@ -2344,3 +2345,7 @@ html.reveal-ready [data-reveal="scale"] { transform: scale(0.95); }
 html.reveal-ready [data-reveal].in,
 html.reveal-ready [data-reveal="scale"].in,
 html.reveal-ready .in { opacity: 1; transform: none; }
+/* Still chapters: plain photo, no zoom, no film swap. */
+.xp-still .xp-film img { transform: none; transition: none; }
+/* Dawn chapter (Gav 12-10): film plays again, but no zoom, so it stays steady on phones. */
+.xp-dawn .xp-film video, .xp-dawn .xp-film img, .xp-dawn.is-playing .xp-film video { transform: none; transition: none; will-change: auto; }

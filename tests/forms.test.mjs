@@ -22,13 +22,13 @@ test("audit form fields", () => {
     assert.match(src, new RegExp(`name="${name}"|text\\("${name}"`), `missing field ${name}`);
   }
   assert.match(src, /<SmsConsent/);
-  assert.match(src, /Get my free 17-point audit/);
+  assert.match(src, /Get my free audit/);
   assert.match(src, /\/api\/audit-lead/);
 });
 
 test("thank-you shows the calendar", () => {
   const src = read("components/AuditClaimForm.tsx");
-  assert.match(src, /CONTACT\.calendarUrl|calendar\.app\.google\/CaCfThGeGv6bMpXX9/);
+  assert.match(src, /CONTACT\.calendarUrl|link\.golimitlessagi\.com\/widget\/bookings\/limitless-free-audit/);
 });
 
 test("callback form has consent", () => {

@@ -47,7 +47,6 @@ const businessSchema = {
       telephone: contact.phone.schema,
       address: {
         "@type": "PostalAddress",
-        streetAddress: contact.address.street,
         addressLocality: contact.address.city,
         addressRegion: contact.address.region,
         postalCode: contact.address.postalCode,

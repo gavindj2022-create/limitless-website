@@ -4,7 +4,10 @@ import test from "node:test";
 import { BANNED_PATTERNS } from "../lib/site-content.ts";
 
 const reviews = readFileSync(new URL("../app/reviews/page.tsx", import.meta.url), "utf8");
-const services = readFileSync(new URL("../app/services/page.tsx", import.meta.url), "utf8");
+const work = readFileSync(new URL("../app/work/page.tsx", import.meta.url), "utf8");
+const services = work;
+const tiles = readFileSync(new URL("../components/WorkTiles.tsx", import.meta.url), "utf8");
+const faqPage = readFileSync(new URL("../app/faq/page.tsx", import.meta.url), "utf8");
 
 const STEPS = [
   "Job done.",
@@ -28,7 +31,7 @@ test("/reviews has the H1, the 6 steps in order, and the key lines", () => {
   assert.ok(reviews.includes("More reviews = higher on Google Maps = more calls."));
   assert.match(reviews, /<Plans \/>/);
   assert.match(reviews, /href="\/book"/);
-  assert.ok(reviews.includes("Get my free 17-point audit"));
+  assert.ok(reviews.includes("Get my free audit"));
 });
 
 test("/reviews never says only happy customers get the link", () => {
@@ -45,25 +48,20 @@ test("/reviews steps use a 3-column list", () => {
   assert.match(css, /\.choiceListThree\{grid-template-columns:repeat\(3,1fr\)\}/);
 });
 
-test("/services has 4 cards with 2-3 short bullets each, plus Plans", () => {
-  const titles = ["Websites", "Missed call? We text back", "Phone answered day and night", "Chat box on your website"];
-  for (const t of titles) assert.ok(services.includes(`"${t}"`), `missing card: ${t}`);
-  const block = services.match(/const SERVICES[\s\S]*?\n\];/);
-  assert.ok(block, "SERVICES array not found");
-  const cards = [...block[0].matchAll(/bullets:\s*\[([^\]]*)\]/g)];
-  assert.equal(cards.length, 4);
-  for (const c of cards) {
-    const bullets = [...c[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-    assert.ok(bullets.length >= 2 && bullets.length <= 3, `bullet count: ${bullets}`);
-    for (const b of bullets) assert.ok(b.split(/\s+/).length <= 5, `too long: ${b}`);
+test("/work is just the tiles and Plans; tile details live on the FAQ", () => {
+  assert.match(work, /<WorkTiles \/>/);
+  assert.match(work, /<Plans \/>/);
+  assert.doesNotMatch(work, /ServiceDetails|How each one works/);
+  for (const id of ["textback", "phone", "inbox"]) {
+    assert.ok(tiles.includes(`href="/faq#${id}"`), `tile link: ${id}`);
+    assert.ok(faqPage.includes(`"${id}"`), `faq answer: ${id}`);
   }
-  assert.match(services, /<Plans \/>/);
-  assert.ok(services.includes("<p>Add these to your plan.</p>"));
-  assert.ok(!services.includes("Add these to your reviews."));
+  assert.match(faqPage, /<details key=\{item\.id\} id=\{item\.id\}>/);
+  assert.match(faqPage, /<FaqHashOpen \/>/);
 });
 
 test("both pages export metadata with a canonical and a trades description", () => {
-  for (const [src, path] of [[reviews, "/reviews"], [services, "/services"]]) {
+  for (const [src, path] of [[reviews, "/reviews"], [work, "/work"]]) {
     assert.match(src, /export const metadata/);
     assert.ok(src.includes(`canonical: "${path}"`));
     assert.match(src.match(/description:\s*"([^"]*)"/)[1], /trades/i);

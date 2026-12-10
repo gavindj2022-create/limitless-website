@@ -10,6 +10,9 @@ export const AUDIT_FREE_ANSWER = `Yes, the audit is free. Get it on the Book pag
 export type BellaChip = { label: string; action: "ask" | "book" | "call"; value?: string };
 export type BellaReply = { reply: string; matchId: string | null; chips: BellaChip[] };
 
+// Light plural folding for keyword scoring only ("plumbers" -> "plumber").
+const stem = (value: string) => value.split(" ").map((w) => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w)).join(" ");
+
 const words = (value: string) => value.toLowerCase().normalize("NFKC").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
 const related: BellaChip[] = [
@@ -36,7 +39,7 @@ const costItem = faqItems.find((item) => item.id === "cost");
 
 export function matchBellaQuestion(message: string): BellaReply {
   const normalized = words(message.slice(0, 1000));
-  const padded = ` ${normalized} `;
+  const padded = ` ${stem(normalized)} `;
   if (!normalized) return { reply: GREETING_ANSWER, matchId: "greeting", chips: askChips };
   if (GREETING.test(normalized)) return { reply: GREETING_ANSWER, matchId: "greeting", chips: askChips };
   if (AUDIT_FREE.test(normalized) && !PRICE.test(normalized)) return { reply: AUDIT_FREE_ANSWER, matchId: "audit", chips: related };
@@ -47,7 +50,7 @@ export function matchBellaQuestion(message: string): BellaReply {
     if (item.id === "cost") continue;
     let score = 0;
     for (const keyword of item.keywords) {
-      const term = words(keyword);
+      const term = stem(words(keyword));
       if (term.length > 2 && padded.includes(` ${term} `)) score += term.includes(" ") ? 4 : 2;
     }
     if (normalized === words(item.question)) score += 10;

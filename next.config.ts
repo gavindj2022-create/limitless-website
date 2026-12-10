@@ -13,7 +13,8 @@ const contentSecurityPolicy = [
   "font-src 'self' data:",
   "media-src 'self'",
   "connect-src 'self' https://vitals.vercel-insights.com https://www.google-analytics.com https://www.googletagmanager.com https://connect.facebook.net",
-  "frame-src https://www.googletagmanager.com https://calendar.google.com",
+  "frame-src https://www.googletagmanager.com",
+  "upgrade-insecure-requests",
 ].join("; ");
 
 const securityHeaders = [
@@ -45,6 +46,15 @@ const securityHeaders = [
     key: "X-DNS-Prefetch-Control",
     value: "on",
   },
+  // Keeps other sites' windows from reaching into ours (Gav 12-10 security pass).
+  {
+    key: "Cross-Origin-Opener-Policy",
+    value: "same-origin",
+  },
+  {
+    key: "X-Permitted-Cross-Domain-Policies",
+    value: "none",
+  },
 ];
 
 // Films, posters and brand art are content-hashed by filename (e.g.
@@ -62,6 +72,8 @@ const immutableCache = [
 ];
 
 const nextConfig: NextConfig = {
+  // Do not advertise the framework in every response header.
+  poweredByHeader: false,
   // Verified against node_modules/next/dist/docs/01-app/03-api-reference/
   // 02-components/image.md for Next 16.2.6. `qualities` is required as of
   // Next 16; omitting it would fall back to [75] only.
@@ -102,6 +114,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/services", destination: "/work", permanent: true },
       { source: "/build", destination: "/book", permanent: true },
       { source: "/leak-audit", destination: "/book", permanent: true },
       // Retired pages (2026-12-09). Archived, not deleted.

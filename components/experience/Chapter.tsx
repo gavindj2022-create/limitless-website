@@ -36,6 +36,8 @@ interface ChapterProps {
   scrim?: "center" | "left" | "right";
   /** Above-the-fold hero: mounts immediately, loads film bytes only after idle. */
   eager?: boolean;
+  /** Show the poster photo only: no film, no zoom. Steadier on phones. */
+  still?: boolean;
   /** Extra class on the section. */
   className?: string;
   id?: string;
@@ -62,6 +64,7 @@ export default function Chapter({
   poster,
   scrim = "center",
   eager = false,
+  still = false,
   className,
   id,
   children,
@@ -71,11 +74,12 @@ export default function Chapter({
   const inViewRef = useRef(false);
   const eagerReadyRef = useRef(!eager);
   const [mounted, setMounted] = useState(eager);
-  const reduced = useSyncExternalStore(
+  const prefersReduced = useSyncExternalStore(
     subscribeReduced,
     getReduced,
     getReducedServer
   );
+  const reduced = still || prefersReduced;
 
   // Stage 1: mount / unmount the <video> element itself.
   useEffect(() => {
@@ -178,7 +182,7 @@ export default function Chapter({
     <section
       ref={sectionRef}
       id={id}
-      className={`xp-chapter xp-scrim-${scrim}${className ? ` ${className}` : ""}`}
+      className={`xp-chapter${still ? " xp-still" : ""} xp-scrim-${scrim}${className ? ` ${className}` : ""}`}
     >
       <div className="xp-film" aria-hidden="true">
         {reduced ? (

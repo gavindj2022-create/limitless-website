@@ -3,6 +3,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Plans from "@/components/Plans";
+import GoogleReviewShowcase from "@/components/GoogleReviewShowcase";
 import styles from "@/app/consulting.module.css";
 
 export const metadata: Metadata = {
@@ -28,13 +29,16 @@ export default function ReviewsPage() {
       <main id="main" className={styles.pageMain}>
         <section className={styles.sectionSmall}>
           <div className={styles.container}>
-            <div className={styles.pageHead}>
-              <span className={styles.kicker}>Reviews for trades</span>
-              <h1>The Google Review Agent</h1>
-              <p>Every customer gets your review link.</p>
-              <div className={styles.actions}>
-                <Link href="/book" className={styles.pill}>Get my free 17-point audit</Link>
+            <div className={styles.reviewHero}>
+              <div className={styles.pageHead}>
+                <span className={styles.kicker}>Reviews for trades</span>
+                <h1>The Google Review Agent</h1>
+                <p>Every customer gets your review link. More 5-star reviews means more calls from Google.</p>
+                <div className={styles.actions}>
+                  <Link href="/book" className={styles.pill}>Get my free audit</Link>
+                </div>
               </div>
+              <GoogleReviewShowcase />
             </div>
           </div>
         </section>
@@ -65,7 +69,7 @@ export default function ReviewsPage() {
           <div className={styles.container}>
             <h2>See what we would fix first.</h2>
             <div className={styles.actions}>
-              <Link href="/book" className={styles.pill}>Get my free 17-point audit</Link>
+              <Link href="/book" className={styles.pill}>Get my free audit</Link>
             </div>
           </div>
         </section>

@@ -9,9 +9,9 @@ export default function Footer() {
       <div className={styles.footerGrid}>
         <div className={styles.footerIntro}>
           <Link href="/" className={styles.footerName}>∞ Limitless</Link>
-          <p>Reviews for local trades</p>
+          <p>Business Made Simple</p>
           <p>
-            {contact.address.oneLine}
+            {contact.address.cityLine}
             <br />
             <a href={contact.phone.href}>{contact.phone.display}</a>
             <br />
@@ -24,7 +24,6 @@ export default function Footer() {
           <ul>
             <li><Link href="/reviews">Google Review Agent</Link></li>
             <li><Link href="/reviews#plans">Plans</Link></li>
-            <li><Link href="/services">Services</Link></li>
             <li><Link href="/book">Free audit</Link></li>
           </ul>
         </div>

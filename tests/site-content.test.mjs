@@ -21,7 +21,7 @@ test("every plan bullet is 5 words or fewer", () => {
 
 test("plans match the approved prices", () => {
   assert.deepEqual(PLANS.map((p) => p.name), ["Bronze", "Silver", "Gold", "Website"]);
-  assert.deepEqual(PLANS.map((p) => p.price), ["$297", "$497", "$1,500", "$2,500"]);
+  assert.deepEqual(PLANS.map((p) => p.price), ["$297", "$497", "$1,497", "$2,497"]);
   assert.equal(PLANS.find((p) => p.name === "Silver").popular, true);
   assert.equal(PLANS.find((p) => p.name === "Website").cadence, "one-time");
   assert.equal(PLANS_HEADLINE, "Pick a plan. Move up anytime.");

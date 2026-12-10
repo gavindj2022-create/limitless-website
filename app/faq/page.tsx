@@ -3,7 +3,13 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import FaqAsk from "@/components/FaqAsk";
-import { faqItems } from "@/content/faq";
+import { faqItems, bellaExtraItems } from "@/content/faq";
+import FaqHashOpen from "@/components/FaqHashOpen";
+
+// Service questions the Our work tiles link to (/faq#textback and so on).
+const SERVICE_IDS = ["textback", "phone", "inbox", "chatbox", "website"];
+const serviceItems = SERVICE_IDS.map((id) => bellaExtraItems.find((item) => item.id === id)!);
+const pageItems = [...faqItems, ...serviceItems];
 import styles from "@/app/consulting.module.css";
 
 export const metadata: Metadata = {
@@ -15,7 +21,7 @@ export const metadata: Metadata = {
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: faqItems.map((item) => ({
+  mainEntity: pageItems.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: { "@type": "Answer", text: item.answer },
@@ -40,13 +46,14 @@ export default function FaqPage() {
             </div>
             <div className={styles.faqAsk}><FaqAsk /></div>
             <div className={styles.faqList}>
-              {faqItems.map((item) => (
-                <details key={item.id}>
+              {pageItems.map((item) => (
+                <details key={item.id} id={item.id}>
                   <summary>{item.question}</summary>
                   <p>{item.answer}</p>
                 </details>
               ))}
             </div>
+            <FaqHashOpen />
           </div>
         </section>
         <section className={`${styles.section} ${styles.endCta}`}>

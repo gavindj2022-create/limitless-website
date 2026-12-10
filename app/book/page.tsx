@@ -9,8 +9,8 @@ import styles from "@/app/consulting.module.css";
 
 
 export const metadata: Metadata = {
-  title: "Get your free 17-point audit | Limitless",
-  description: "We check 17 things that bring you calls. Then we go over it together in 15 minutes.",
+  title: "Get your free audit | Limitless",
+  description: "We check your Google reviews, missed calls and website. Then we go over it together in 15 minutes.",
   alternates: { canonical: "/book" },
 };
 
@@ -34,8 +34,14 @@ export default function BookPage() {
             </div>
             <div className={`${styles.pageHead} ${styles.pageHeadCentered}`}>
               <span className={styles.kicker}>Free audit</span>
-              <h1>Get your free 17-point audit</h1>
+              <h1>Get your free audit</h1>
               <p>We check 17 things that bring you calls. Then we go over it together in 15 minutes.</p>
+              <ul className={styles.auditList}>
+                <li>Do missed callers get a text back?</li>
+                <li>Can customers text your business number?</li>
+                <li>How many Google reviews do you have, and do you reply?</li>
+                <li>Does your website turn visitors into calls?</li>
+              </ul>
             </div>
             <AuditClaimForm />
             <p className={styles.calendarLink}>

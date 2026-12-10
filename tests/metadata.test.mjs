@@ -19,7 +19,7 @@ test("root metadata and schema describe the review service", () => {
 
 test("sitemap includes public routes and robots hides private APIs", () => {
   const sitemap = readFileSync(join(root, "app/sitemap.ts"), "utf8");
-  for (const route of ["/reviews", "/services", "/work", "/about", "/faq", "/book", "/privacy"]) assert.match(sitemap, new RegExp(`"${route}"`));
+  for (const route of ["/reviews", "/work", "/about", "/faq", "/book", "/privacy"]) assert.match(sitemap, new RegExp(`"${route}"`));
   assert.doesNotMatch(sitemap, /hear-bella|how-we-help|privacy-security|"\/roi"/);
   const robots = readFileSync(join(root, "app/robots.ts"), "utf8");
   assert.match(robots, /"\/api\/"/);
@@ -39,8 +39,8 @@ test("share images are code-generated with the review headline and no banned wor
   }
   const og = readFileSync(join(root, "app/opengraph-image.tsx"), "utf8");
   const tw = readFileSync(join(root, "app/twitter-image.tsx"), "utf8");
-  assert.match(og, /More 5-star reviews\. More calls from Google\./);
-  assert.match(og, /Reviews for local trades/);
+  assert.match(og, /Your Business Made Simple\./);
+  assert.match(og, /Free audit/);
   for (const src of [og, tw]) for (const re of BANNED_PATTERNS) assert.doesNotMatch(src, re);
   const layout = readFileSync(join(root, "app/layout.tsx"), "utf8");
   assert.doesNotMatch(layout, /opengraph-image\.png|twitter-image\.png/);

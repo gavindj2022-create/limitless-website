@@ -113,7 +113,7 @@ export default function AuditClaimForm() {
       </div>
       <SmsConsent value={consent} onChange={setConsent} idPrefix="audit-consent" notNeededFor="your audit" />
       {status === "error" && <p className={styles.formError} role="alert">{error}</p>}
-      <button className={styles.pill} type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Get my free 17-point audit"}</button>
+      <button className={styles.pill} type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Get my free audit"}</button>
       <p className={styles.formNote}>Goes straight to Gavin.</p>
       <p className={styles.privacyNote}>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">

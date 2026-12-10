@@ -30,9 +30,11 @@ test("schema, footer, home, privacy and terms all use the shared contact details
   assert.match(layout, /"@type": "PostalAddress"/);
   assert.doesNotMatch(layout, /312-313-1478|313-1478/);
   // Footer reads content/contact; the legal pages read CONTACT from lib/site-content (same values).
+  assert.match(read("components/Footer.tsx"), /contact\.address\.cityLine/, "footer shows city only");
+  assert.doesNotMatch(read("components/Footer.tsx"), /address\.oneLine/, "footer hides the street");
   for (const file of ["components/Footer.tsx", "app/privacy/page.tsx", "app/terms/page.tsx"]) {
     const src = read(file);
-    assert.match(src, /contact\.address\.oneLine|CONTACT\.address/, `${file} shows the address`);
+    if (file !== "components/Footer.tsx") assert.match(src, /CONTACT\.address/, `${file} shows the mailing address`);
     assert.match(src, /contact\.phone\.display|CONTACT\.phoneDisplay/, `${file} shows the phone`);
     assert.match(src, /contact\.email|CONTACT\.email/, `${file} shows the email`);
   }

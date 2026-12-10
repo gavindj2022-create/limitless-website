@@ -13,9 +13,10 @@ test("home uses the founder hero and keeps the locked short site map", () => {
   assert.match(home, /styles\.founderHero/);
   assert.doesNotMatch(home, /hero-counter-loop/);
   assert.match(home, /<DotCloud \/>/);
-  assert.match(home, /More 5-star reviews\. More calls from Google\./);
-  assert.match(home, /Get my free 17-point audit/);
-  assert.match(home, /Live now for J\.E\. Ward, a junk removal company near Peoria\./);
+  assert.match(home, /Your Business Made Simple\./);
+  assert.match(home, /Get my free audit/);
+  assert.doesNotMatch(home, /17-point/);
+  assert.doesNotMatch(home, /Live now/);
   assert.match(home, /Wake up to new reviews\./);
   assert.match(home, /film="\/media\/dawn"/);
   assert.doesNotMatch(home, /AI\. Made Simple|Where are you with AI\?|Agentic solutions|Bella/);
@@ -35,19 +36,18 @@ test("work and book use only the approved replacement banners", () => {
 });
 
 test("the locked pages and global Bella mount exist", () => {
-  for (const path of ["reviews", "services", "work", "about", "faq", "book", "privacy", "terms"]) {
+  for (const path of ["reviews", "work", "about", "faq", "book", "privacy", "terms"]) {
     assert.match(read(`app/${path}/page.tsx`), /<Nav \/>/, `${path} must use the shared nav`);
   }
   assert.match(read("app/layout.tsx"), /<BellaChat \/>/);
   assert.match(read("app/about/page.tsx"), /CountUpValue/);
-  assert.match(read("app/faq/page.tsx"), /faqItems\.map/);
+  assert.match(read("app/faq/page.tsx"), /faqItems/);
 });
 
 test("retired product prices and checkout language are absent from consulting surfaces", () => {
   const files = [
     "app/page.tsx",
     "app/reviews/page.tsx",
-    "app/services/page.tsx",
     "app/work/page.tsx",
     "app/about/page.tsx",
     "app/faq/page.tsx",
@@ -71,7 +71,7 @@ test("social links hide the unverified Facebook slug", () => {
 test("nav links the review service and a free audit button", () => {
   const nav = read("components/Nav.tsx");
   assert.match(nav, /label: "Google Review Agent", href: "\/reviews"/);
-  assert.match(nav, /label: "Services", href: "\/services"/);
+  assert.doesNotMatch(nav, /\/services/);
   for (const l of ["Our work", "About", "FAQ"]) assert.match(nav, new RegExp(`label: "${l}"`));
   assert.match(nav, /href="\/book"[^>]*>Free audit</);
 });

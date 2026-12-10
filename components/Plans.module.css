@@ -19,3 +19,14 @@
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.card{padding:24px 20px 20px}}
 @media(prefers-reduced-motion:reduce){.cta{transition:none}.cta:hover{transform:none}}
+/* Plan colors (Gav 12-10): a tinted card per plan so each one pops */
+.bronze{background:linear-gradient(160deg,#F7E4D3 0%,#FFF8F2 70%);border-color:#D9A47A}
+.bronze .name{color:#9A5B2E}
+.silver{background:linear-gradient(160deg,#E7EBF1 0%,#FAFBFD 70%);border-color:#AEB8C6}
+.silver .name{color:#5B6676}
+.gold{background:linear-gradient(160deg,#F8E7B0 0%,#FFFBEE 70%);border-color:#D6AE45}
+.gold .name{color:#8A6510}
+.website{background:linear-gradient(160deg,#DCE8F8 0%,#F7FAFE 70%);border-color:#8EAEDC}
+.website .name{color:#2F5B9A}
+.bronze .bullets,.silver .bullets,.gold .bullets,.website .bullets{border-top-color:rgba(0,0,0,.1)}
+

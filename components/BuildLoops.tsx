@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import s from "./BuildLoops.module.css";
 
-export type BuildKind = "site" | "memory" | "bella" | "inbox" | "gallery" | "build";
+export type BuildKind = "site" | "memory" | "bella" | "inbox" | "gallery" | "build" | "textback" | "stars";
 
 /**
  * Small looping illustration for each "Our work" tile. Pure SVG + CSS
@@ -105,6 +105,65 @@ const ART: Record<BuildKind, React.ReactNode> = {
       <rect className={`${s.mod} ${s.accent} ${s.m4}`} x="162" y="60" width="32" height="32" rx="7" />
       <path className={s.spark} d="M218 34 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z" />
       <path className={s.check} d="M170 76 l6 6 l12 -13" />
+    </>
+  ),
+  textback: (
+    <>
+      <path className={`${s.tbWave} ${s.w1}`} d="M104 22 a14 14 0 0 1 0 20" />
+      <path className={`${s.tbWave} ${s.w2}`} d="M110 16 a22 22 0 0 1 0 32" />
+      <g className={s.tbPhoneGroup}>
+        <rect className={s.tbPhone} x="48" y="12" width="46" height="94" rx="9" />
+        <rect className={s.tbScreen} x="53" y="22" width="36" height="72" rx="4" />
+        <line className={s.tbSpeaker} x1="65" y1="17" x2="77" y2="17" />
+      </g>
+      <g className={s.tbMissed}>
+        <circle cx="92" cy="16" r="9" />
+        <path d="M88.5 12.5 l7 7 M95.5 12.5 l-7 7" />
+      </g>
+      <g className={s.tbOut}>
+        <rect x="120" y="14" width="150" height="34" rx="12" />
+        <path d="M126 44 l-8 8 l14 -4 z" />
+        <rect className={s.tbOutLine} x="132" y="24" width="112" height="5" rx="2.5" />
+        <rect className={s.tbOutLine} x="132" y="34" width="72" height="5" rx="2.5" />
+      </g>
+      <g className={s.tbIn}>
+        <rect x="150" y="60" width="124" height="30" rx="12" />
+        <circle className={`${s.tbDot} ${s.d1}`} cx="170" cy="75" r="3" />
+        <circle className={`${s.tbDot} ${s.d2}`} cx="181" cy="75" r="3" />
+        <circle className={`${s.tbDot} ${s.d3}`} cx="192" cy="75" r="3" />
+        <rect className={s.tbInLine} x="162" y="72" width="96" height="6" rx="3" />
+      </g>
+      <g className={s.tbBooked}>
+        <circle cx="284" cy="96" r="11" />
+        <path d="M278.5 96 l4 4 l7.5 -8" />
+      </g>
+    </>
+  ),
+  stars: (
+    <>
+      <rect className={s.revCard} x="28" y="14" width="264" height="90" rx="14" />
+      <g className={s.gBadge}>
+        <circle cx="70" cy="59" r="30" />
+        <g transform="translate(52 41) scale(1.5)">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z" />
+          <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z" />
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z" />
+        </g>
+      </g>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i} transform={`translate(${126 + i * 30} 46)`}>
+          <path className={s.starBase} d="M0 -12 L3.5 -4 L12 -3.7 L5.5 2 L7.4 10.5 L0 6 L-7.4 10.5 L-5.5 2 L-12 -3.7 L-3.5 -4 Z" />
+          <path className={s.starFill} style={{ ["--i" as string]: i }} d="M0 -12 L3.5 -4 L12 -3.7 L5.5 2 L7.4 10.5 L0 6 L-7.4 10.5 L-5.5 2 L-12 -3.7 L-3.5 -4 Z" />
+        </g>
+      ))}
+      <rect className={s.revLine} x="114" y="70" width="126" height="6" rx="3" />
+      <rect className={s.revLine} x="114" y="82" width="84" height="6" rx="3" />
+      <g className={s.plusOne}>
+        <rect x="236" y="74" width="44" height="22" rx="11" />
+        <path d="M246 85 h8 M250 81 v8" />
+        <path d="M262 81 v8" />
+      </g>
     </>
   ),
 };

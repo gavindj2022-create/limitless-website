@@ -7,7 +7,7 @@ export const CONTACT = {
   phoneDisplay: "(309) 340-2657",
   phoneE164: "+13093402657",
   address: "271 E Old Hickory St, Metamora, IL 61548",
-  calendarUrl: "https://calendar.app.google/CaCfThGeGv6bMpXX9",
+  calendarUrl: "https://link.golimitlessagi.com/widget/bookings/limitless-free-audit",
 };
 
 export type Plan = {
@@ -52,7 +52,7 @@ export const PLANS: Plan[] = [
   {
     id: "gold",
     name: "Gold",
-    price: "$1,500",
+    price: "$1,497",
     cadence: "/mo",
     bullets: [
       "Everything in Silver",
@@ -68,7 +68,7 @@ export const PLANS: Plan[] = [
   {
     id: "website",
     name: "Website",
-    price: "$2,500",
+    price: "$2,497",
     cadence: "one-time",
     bullets: [
       "Website built for you",
@@ -97,7 +97,6 @@ export const BANNED_PATTERNS: RegExp[] = [
   /HighLevel/i,
   /LeadConnector/i,
   /\bLLC\b/,
-  /\bBella\b/i,
   /missed-call text back/i,
   /win-back/i,
   /reactivation/i,

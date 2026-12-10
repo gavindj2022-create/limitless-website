@@ -28,7 +28,7 @@ test("privacy has the A2P non-sharing clause", () => {
   assert.match(privacy, /Msg and data rates may apply/);
   assert.match(privacy, /\bSTOP\b/);
   assert.match(privacy, /\bHELP\b/);
-  assert.match(privacy, /Last updated: December 9, 2026/);
+  assert.match(privacy, /Last updated: December 10, 2026/);
   assert.match(privacy, /CONTACT\.address/, "privacy keeps the mailing address");
 });
 
@@ -38,7 +38,7 @@ test("privacy names no vendors", () => {
     assert.doesNotMatch(privacy, vendor);
   }
   assert.match(privacy, /our email provider/i);
-  assert.match(privacy, /our customer database and texting provider/i);
+  assert.match(privacy, /our customer database, texting and phone provider/i);
 });
 
 test("terms has a Text messages section", () => {
@@ -65,15 +65,14 @@ test("terms match the offer", () => {
   assert.match(terms, /Website[^.]*one-time/);
   assert.match(terms, /The website is free once you have paid 3 months of Gold\./);
   assert.match(terms, /If you cancel sooner, the site comes down or you pay \{website\.price\}\./);
-  assert.equal(PLANS.find((p) => p.id === "website").price, "$2,500");
+  assert.equal(PLANS.find((p) => p.id === "website").price, "$2,497");
   assert.match(terms, /PLANS\.map/, "plan prices come from PLANS");
 });
 
-test("legal pages have no AI receptionist section", () => {
+test("legal pages have no AI receptionist wording", () => {
   for (const file of ["app/privacy/page.tsx", "app/terms/page.tsx"]) {
     const src = read(file);
     assert.doesNotMatch(src, /receptionist/i, file);
-    assert.doesNotMatch(src, /Bella/i, file);
     for (const re of BANNED_PATTERNS) assert.doesNotMatch(src, re, `${file} ${re}`);
   }
 });
@@ -100,7 +99,7 @@ test("only one privacy URL is linked", () => {
 
 test("sitemap lists the new pages", () => {
   const sitemap = read("app/sitemap.ts");
-  for (const route of ["/reviews", "/services", "/privacy", "/terms"]) {
+  for (const route of ["/reviews", "/work", "/privacy", "/terms"]) {
     assert.match(sitemap, new RegExp(`"${route}"`), route);
   }
   for (const route of ["/how-we-help", "/roi", "/hear-bella", "/privacy-security"]) {
@@ -115,7 +114,7 @@ test("JSON-LD is a ProfessionalService with offers and no rating", () => {
   assert.match(layout, /PLANS\.map\(\(plan\) => \(\{\s*"@type": "Offer"/, "one Offer per plan");
   assert.doesNotMatch(layout, /AggregateRating|reviewCount|ratingValue/);
   assert.doesNotMatch(layout, /\bLLC\b/);
-  assert.doesNotMatch(layout, /297|497|1,500|2,500/, "prices are not retyped");
+  assert.doesNotMatch(layout, /297|497|1,497|2,497/, "prices are not retyped");
   assert.equal(contact.address.oneLine, CONTACT.address, "schema address matches CONTACT");
 });
 
@@ -124,4 +123,12 @@ test("privacy says the consent record keeps the IP address", () => {
   const choices = privacy.match(/Your text choices\.<\/strong>(.*?)<\/p>/);
   assert.ok(choices, "text choices paragraph missing");
   assert.match(choices[1], /IP address/);
+});
+
+test("privacy explains Bella calls: recorded, told up front, never sold", () => {
+  const src = read("app/privacy/page.tsx");
+  assert.match(src, /Phone calls answered by Bella/);
+  assert.match(src, /may be recorded/);
+  assert.match(src, /We tell\s+callers this at the start/);
+  assert.match(src, /never sell\s+them/);
 });

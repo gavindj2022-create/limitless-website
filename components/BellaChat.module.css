@@ -67,9 +67,11 @@
 .foot svg{width:12px;height:12px}
 
 @media(max-width:767px){
-  .root{right:12px;bottom:calc(74px + env(safe-area-inset-bottom))}
+  .root{right:12px;bottom:calc(14px + env(safe-area-inset-bottom))}
   .launcher{padding:6px 14px 6px 6px}
   .launchText small{display:none}
   .panel{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;height:min(78dvh,620px)}
 }
 @media(prefers-reduced-motion:reduce){.panel{animation:none}.typing i{animation:none}.launcher,.launcher:hover{transition:none;transform:none}}
+/* Phones: icon-only button beside the Free audit bar, so it never covers page text (Gav 12-10). */
+@media(max-width:640px){.launchText{display:none}.launcher{padding:6px;width:52px;height:52px;justify-content:center}.root{bottom:calc(10px + env(safe-area-inset-bottom))}}

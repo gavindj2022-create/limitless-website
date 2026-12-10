@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Limitless: More 5-star reviews. More calls from Google.";
+export const alt = "Limitless: Your Business Made Simple.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -22,11 +22,11 @@ export default function Image() {
         <div style={{ display: "flex", fontSize: 44, fontWeight: 700 }}>Limitless</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 88, fontWeight: 700, lineHeight: 1.05, maxWidth: 1000 }}>
-            More 5-star reviews. More calls from Google.
+            Your Business Made Simple.
           </div>
-          <div style={{ display: "flex", fontSize: 34, color: "#4C4B48", marginTop: 28 }}>Reviews for local trades</div>
+          <div style={{ display: "flex", fontSize: 34, color: "#4C4B48", marginTop: 28 }}>Reviews, calls and your website, handled</div>
         </div>
-        <div style={{ display: "flex", fontSize: 30, fontWeight: 600, color: "#C2997A" }}>Free 17-point audit</div>
+        <div style={{ display: "flex", fontSize: 30, fontWeight: 600, color: "#C2997A" }}>Free audit</div>
       </div>
     ),
     { ...size },

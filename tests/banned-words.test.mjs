@@ -37,7 +37,7 @@ test(
 test("scanHtml catches alt and meta text", () => {
   assert.ok(scanHtml('<img alt="AI helper">').length > 0);
   assert.ok(scanHtml('<meta content="HighLevel">').length > 0);
-  assert.ok(scanHtml('<script type="application/ld+json">{"name":"Bella"}</script>').length > 0);
+  assert.ok(scanHtml('<script type="application/ld+json">{"name":"GoHighLevel"}</script>').length > 0);
 });
 
 test("scanHtml ignores script and style bodies", () => {

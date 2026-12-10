@@ -10,8 +10,8 @@ import { contact } from "@/content/contact";
 import styles from "./consulting.module.css";
 
 export const metadata: Metadata = {
-  title: "Limitless | More Google reviews for local trades",
-  description: "We text your customers after every job. They leave Google reviews. You show up higher on Google Maps.",
+  title: "Limitless | Your Business Made Simple",
+  description: "Google reviews, missed calls, phones and websites for local trades. All handled for you.",
   alternates: { canonical: "/" },
 };
 
@@ -42,14 +42,14 @@ export default function Home() {
           </div>
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
-              <span className={styles.kicker}>Google Review Agent</span>
-              <h1 id="hero-title">More 5-star reviews. More calls from Google.</h1>
-              <p>We text your customers after every job. They leave Google reviews. You show up higher on Google Maps.</p>
+              <span className={styles.kicker}>For local trades</span>
+              <h1 id="hero-title">Your Business Made Simple.</h1>
+              <p>Reviews, calls and your website, all handled for you.</p>
               <div className={styles.actions}>
-                <Link href="/book" className={styles.lightPill}>Get my free 17-point audit</Link>
+                <Link href="/book" className={styles.lightPill}>Get my free audit</Link>
                 <Link href="/reviews#plans" className={styles.outlinePill}>See the plans</Link>
               </div>
-              <p>Live now for J.E. Ward, a junk removal company near Peoria.</p>
+              
             </div>
           </div>
           <div className={styles.dotCorner} data-dotcloud-zone><DotCloud /></div>
@@ -63,7 +63,7 @@ export default function Home() {
               <div className={styles.choiceItem}><h3>Job done</h3></div>
               <div className={styles.choiceItem}><h3>We text them</h3></div>
               <div className={styles.choiceItem}><h3>Review goes up</h3></div>
-              <div className={styles.choiceItem}><h3>You rank higher</h3><Link href="/services" className={styles.pill}>See services →</Link></div>
+              <div className={styles.choiceItem}><h3>You rank higher</h3><Link href="/work" className={styles.pill}>See our work →</Link></div>
             </div>
           </div>
         </section>
@@ -74,7 +74,7 @@ export default function Home() {
             <h2>Wake up to new reviews.</h2>
             <p className="lead">Review requests go out while you work.</p>
             <div className={styles.actions}>
-              <Link href="/book" className={styles.lightPill}>Get my free 17-point audit</Link>
+              <Link href="/book" className={styles.lightPill}>Get my free audit</Link>
               <Link href="/reviews#plans" className={styles.outlinePill}>See the plans</Link>
             </div>
           </div>
@@ -84,7 +84,7 @@ export default function Home() {
           <div className={`${styles.container} ${styles.contactGrid}`}>
             <div><span className={styles.kicker}>Contact</span><h2 id="contact-title">Let’s talk.</h2><p>Book your free audit. We will show you what to fix first.</p></div>
             <div className={styles.contactDetails}>
-              <div className={styles.actions}><Link href="/book" className={styles.pill}>Get my free 17-point audit</Link></div>
+              <div className={styles.actions}><Link href="/book" className={styles.pill}>Get my free audit</Link></div>
               <a href={`mailto:${contact.email}`}>{contact.email}</a>
               <a href={contact.phone.href}>Call us: {contact.phone.display}</a>
               <SocialLinks />

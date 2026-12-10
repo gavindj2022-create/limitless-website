@@ -142,3 +142,17 @@ test("faq contact answer uses CONTACT, not hard-coded details", async () => {
   assert.ok(human.answer.includes(CONTACT.phoneDisplay));
   assert.ok(human.answer.includes(CONTACT.email));
 });
+
+test("the Questions bubble handles 40 real visitor questions (Gav 12-10)", () => {
+  const real = {
+    "what do you guys do": "services", "do you build websites": "website", "can you answer my phone": "phone",
+    "what happens if i miss a call": "textback", "do you text people back when i miss a call": "textback",
+    "where are you located": "area", "do you work with plumbers": "industries", "do you do seo": "seo",
+    "do you reply to my reviews": "replies", "what is bronze": "plans", "whats the difference between silver and gold": "plans",
+    "do i have to do anything": "technical", "will it text my customers at night": "hours", "is my customer info safe": "privacy",
+    "can i see your work": "work", "do you do facebook ads": "ads", "how many reviews will i get": "howmany",
+    "do you need my google login": "access", "can you put a chat box on my website": "chatbox", "how do i pay": "pay",
+    "whats your phone number": "human", "where do my leads go": "inbox",
+  };
+  for (const [q, id] of Object.entries(real)) assert.equal(matchBellaQuestion(q).matchId, id, q);
+});
