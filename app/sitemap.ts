@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["", "weekly", 1],
     ["/reviews", "monthly", 0.9],
     ["/work", "monthly", 0.8],
+    ["/tree-services", "monthly", 0.8],
     ["/about", "monthly", 0.7],
     ["/faq", "monthly", 0.7],
     ["/book", "monthly", 0.9],
