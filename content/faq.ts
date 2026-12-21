@@ -68,7 +68,7 @@ export const faqItems: FaqItem[] = [
   {
     id: "industries",
     question: "What kinds of businesses do you work with?",
-    answer: "Local home service trades, like junk removal, plumbing, HVAC, roofing, and cleaning. We are based in Central Illinois.",
+    answer: "Local home service trades, like tree services, junk removal, plumbing, HVAC, roofing, and cleaning. We are based in Central Illinois.",
     keywords: ["what businesses", "kind of business", "kinds of business", "industries", "industry", "trades", "trade", "plumbing", "plumber", "hvac", "roofing", "contractor", "junk removal", "cleaning", "electrician", "home service"],
   },
 ];

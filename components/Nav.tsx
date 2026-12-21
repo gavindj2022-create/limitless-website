@@ -6,8 +6,8 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import styles from "@/app/consulting.module.css";
 
-const NAV_LINKS = [
-  { label: "Google Review Agent", href: "/reviews" },
+const NAV_LINKS: { label: string; short?: string; href: string }[] = [
+  { label: "Google Review Agent", short: "Reviews", href: "/reviews" },
   { label: "Our work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
@@ -42,8 +42,8 @@ export default function Nav() {
         <Link href="/book" className={`${styles.pill} ${styles.navBook} ${pathname === "/book" ? styles.bookActive : ""}`} aria-current={pathname === "/book" ? "page" : undefined}>Free audit</Link>
       </div>
       <nav className={styles.mobileTabs} aria-label="Main navigation, mobile">
-        {NAV_LINKS.map(({ href, label }) => (
-          <Link key={href} href={href} className={pathname === href ? styles.navActive : undefined} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
+        {NAV_LINKS.map(({ href, label, short }) => (
+          <Link key={href} href={href} className={pathname === href ? styles.navActive : undefined} aria-current={pathname === href ? "page" : undefined}>{short ?? label}</Link>
         ))}
       </nav>
       <Link href="/book" className={styles.mobileSticky}>Free audit</Link>

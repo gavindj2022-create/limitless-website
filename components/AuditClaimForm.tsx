@@ -10,7 +10,7 @@ import { AUDIT_TRADES, CONTACT } from "@/lib/site-content";
 type Field = "name" | "business" | "phone" | "email" | "listing" | "trade";
 type Issues = Partial<Record<Field, string[]>>;
 
-const EMPTY = { name: "", business: "", phone: "", email: "", listing: "", trade: "Roofing", website: "" };
+const EMPTY = { name: "", business: "", phone: "", email: "", listing: "", trade: "", website: "" };
 
 export default function AuditClaimForm() {
   const [values, setValues] = useState(EMPTY);
@@ -28,6 +28,7 @@ export default function AuditClaimForm() {
     if (!values.business.trim()) local.business = ["Business name is required"];
     if (!toE164(values.phone)) local.phone = ["Enter a 10-digit phone number"];
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) local.email = ["Enter a valid email address"];
+    if (!values.trade) local.trade = ["Pick your trade"];
     if (Object.keys(local).length) {
       setIssues(local);
       setStatus("error");
@@ -103,9 +104,11 @@ export default function AuditClaimForm() {
       {text("listing", "Google listing link (optional)", "url", "off", 300)}
       <div className={styles.formField}>
         <label htmlFor="audit-trade">Your trade</label>
-        <select id="audit-trade" name="trade" value={values.trade} onChange={(event) => set("trade", event.target.value)}>
+        <select id="audit-trade" name="trade" value={values.trade} onChange={(event) => set("trade", event.target.value)} aria-invalid={Boolean(issues.trade)} aria-describedby={issues.trade ? "audit-trade-error" : undefined}>
+          <option value="" disabled>Pick your trade</option>
           {AUDIT_TRADES.map((trade) => <option key={trade}>{trade}</option>)}
         </select>
+        {issues.trade && <p id="audit-trade-error" className={styles.fieldError}>{issues.trade[0]}</p>}
       </div>
       <div className={styles.honeypot} aria-hidden="true">
         <label htmlFor="audit-website">Website</label>

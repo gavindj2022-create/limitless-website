@@ -28,7 +28,9 @@ test("DotCloud pauses offscreen, waits for idle and respects reduced motion", ()
 });
 
 test("founder hero keeps DotCloud in its desktop and mobile zones", () => {
-  assert.match(css, /\.founderHero \.dotCorner\{left:56%;top:30%;width:min\(17vw,24vh\)\}/);
+  assert.match(css, /\.founderHero \.dotCorner\{left:calc\(100% - max\(0px,\(100vw - 1680px\) \/ 2\) - min\(96svh,900px\) \* 0\.51 - min\(17vw,24vh\) \/ 2\);top:30%;width:min\(17vw,24vh\)\}/);
+  // Laptop and tablet widths put the founder photo under the dots, so they hide there.
+  assert.match(css, /@media\(min-width:768px\) and \(max-width:1279px\)\{\.founderHero \.dotCorner\{display:none\}\}/);
   assert.match(css, /\.founderStage\{position:absolute;right:max\(0px,calc\(\(100vw - 1680px\) \/ 2\)\);bottom:0;height:min\(96svh,900px\)/);
   assert.match(css, /@media\(max-width:767px\)[\s\S]*\.founderHero \.dotCorner\{left:22%;top:27%;width:min\(28vw,18vh\)\}/);
   assert.match(css, /@media\(max-width:767px\)[\s\S]*\.heroCopy\{width:100%;max-width:100%;transform:translateY\(-32px\)\}/);

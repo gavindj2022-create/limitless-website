@@ -70,7 +70,7 @@ test("social links hide the unverified Facebook slug", () => {
 
 test("nav links the review service and a free audit button", () => {
   const nav = read("components/Nav.tsx");
-  assert.match(nav, /label: "Google Review Agent", href: "\/reviews"/);
+  assert.match(nav, /label: "Google Review Agent", short: "Reviews", href: "\/reviews"/);
   assert.doesNotMatch(nav, /\/services/);
   for (const l of ["Our work", "About", "FAQ"]) assert.match(nav, new RegExp(`label: "${l}"`));
   assert.match(nav, /href="\/book"[^>]*>Free audit</);

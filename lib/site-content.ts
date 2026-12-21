@@ -79,7 +79,7 @@ export const PLANS: Plan[] = [
 ];
 
 /** Trades the free audit form offers. Shared by the form and its server check. */
-export const AUDIT_TRADES = ["Roofing", "HVAC", "Plumbing", "Junk removal", "Other"] as const;
+export const AUDIT_TRADES = ["Tree service", "Roofing", "HVAC", "Plumbing", "Junk removal", "Other"] as const;
 
 export const SMS_CONSENT = {
   service: `Yes, text me about my audit and appointments from ${BRAND_NAME}. Message frequency varies. Msg and data rates may apply. Reply STOP to stop, HELP for help.`,
