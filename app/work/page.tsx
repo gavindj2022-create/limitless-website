@@ -25,9 +25,11 @@ export default function WorkPage() {
             quality={90}
           />
         </div>
-        <WorkTiles />
       </div></section>
       <Plans />
+      <section className={styles.sectionSmall}><div className={styles.container}>
+        <WorkTiles />
+      </div></section>
       <section className={`${styles.section} ${styles.endCta}`}><div className={styles.container}><h2>Want more Google reviews for your business?</h2><div className={styles.actions}><Link href="/book" className={styles.pill}>Book a free audit</Link></div><Link href="/" className={styles.backHome}>Back to home</Link></div></section>
     </main><Footer />
   </>;
