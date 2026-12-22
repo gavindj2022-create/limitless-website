@@ -21,7 +21,7 @@ export default function TermsPage() {
             <div className="section-head">
               <span className="eyebrow">Legal</span>
               <h1>Terms of Service</h1>
-              <p className="lead">Last updated: December 9, 2026</p>
+              <p className="lead">Last updated: December 21, 2026</p>
             </div>
 
             <div className="legal-body">
@@ -113,6 +113,10 @@ export default function TermsPage() {
                 Carriers are not liable for delayed or undelivered messages.
               </p>
               <p>
+                <strong>Full text terms:</strong> See our{" "}
+                <Link href="/sms-terms">Text Message Terms</Link>.
+              </p>
+              <p>
                 <strong>Your privacy:</strong> See our{" "}
                 <Link href="/privacy">Privacy Policy</Link>. Mobile numbers and
                 text opt-in data are never shared with or sold to anyone for
@@ -124,7 +128,8 @@ export default function TermsPage() {
                 Our services are provided &quot;as is.&quot; We work hard to keep
                 them working well. We do not promise a set number of reviews, a
                 set ranking on Google, or that the services will never have
-                errors or downtime.
+                errors or downtime. See our{" "}
+                <Link href="/results-disclaimer">Results Disclaimer</Link>.
               </p>
 
               <h3>Limit of liability</h3>

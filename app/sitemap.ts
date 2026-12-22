@@ -13,6 +13,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/book", "monthly", 0.9],
     ["/privacy", "yearly", 0.3],
     ["/terms", "yearly", 0.3],
+    ["/sms-terms", "yearly", 0.3],
+    ["/results-disclaimer", "yearly", 0.3],
+    ["/data-protection", "yearly", 0.3],
   ] as const;
 
   return pages.map(([path, changeFrequency, priority]) => ({

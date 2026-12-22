@@ -53,7 +53,9 @@ test("terms has a Text messages section", () => {
   assert.match(terms, /href="\/privacy"/);
   assert.match(terms, /CONTACT\.email/);
   assert.match(terms, /CONTACT\.phoneDisplay/);
-  assert.match(terms, /Last updated: December 9, 2026/);
+  assert.match(terms, /Last updated: December 21, 2026/);
+  assert.match(terms, /href="\/sms-terms"/);
+  assert.match(terms, /href="\/results-disclaimer"/);
 });
 
 test("terms match the offer", () => {
@@ -131,4 +133,22 @@ test("privacy explains Bella calls: recorded, told up front, never sold", () => 
   assert.match(src, /may be recorded/);
   assert.match(src, /We tell\s+callers this at the start/);
   assert.match(src, /never sell\s+them/);
+});
+
+test("new legal pages exist, carry the A2P lines, and are linked", () => {
+  const pages = ["sms-terms", "results-disclaimer", "data-protection"];
+  const footer = read("components/Footer.tsx");
+  const sitemap = read("app/sitemap.ts");
+  for (const page of pages) {
+    const src = read(`app/${page}/page.tsx`);
+    assert.match(src, /Last updated: December 21, 2026/, page);
+    assert.match(src, /href="\/privacy"|href="\/terms"/, page);
+    for (const re of BANNED_PATTERNS) assert.doesNotMatch(src, re, `${page} ${re}`);
+    assert.match(footer, new RegExp(`href="/${page}"`), `footer links ${page}`);
+    assert.match(sitemap, new RegExp(`"/${page}"`), `sitemap lists ${page}`);
+  }
+  const text = flat("app/sms-terms/page.tsx");
+  for (const re of [/Message frequency varies/, /Msg and data rates may apply/, /\bSTOP\b/, /\bHELP\b/, /Carriers are not liable for delayed or undelivered messages/, /never shared with or sold to third parties or affiliates for marketing or promotional purposes/, /\{BRAND_NAME\} updates\./]) {
+    assert.match(text, re);
+  }
 });

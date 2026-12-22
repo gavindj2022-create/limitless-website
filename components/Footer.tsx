@@ -33,8 +33,16 @@ export default function Footer() {
             <li><Link href="/work">Our work</Link></li>
             <li><Link href="/about">About Gavin</Link></li>
             <li><Link href="/faq">FAQ</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
             <li><Link href="/privacy">Privacy</Link></li>
             <li><Link href="/terms">Terms</Link></li>
+            <li><Link href="/sms-terms">Text terms</Link></li>
+            <li><Link href="/results-disclaimer">Results disclaimer</Link></li>
+            <li><Link href="/data-protection">Data protection</Link></li>
           </ul>
         </div>
       </div>
